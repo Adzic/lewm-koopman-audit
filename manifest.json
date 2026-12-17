@@ -3,7 +3,7 @@
   "status": "phase0_preregistered_ready_for_phase1_pilot",
   "upstream_commits": {
     "lucas-maes/le-wm": "8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
-    "stable-worldmodel": "0.1.1"
+    "stable-worldmodel": "21446f1ede6d5284e981bd7b47f432b994e6d812"
   },
   "official_hf_assets": {
     "tworoom": {
