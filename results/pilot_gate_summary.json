@@ -1,0 +1,2357 @@
+{
+  "stage": "pilot_gate",
+  "num_pilot_episodes": 20,
+  "hardware": {
+    "timestamp_utc": "2026-12-17T20:47:35Z",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.1+cu130",
+    "cpu_count": 12,
+    "gpu": {
+      "cuda_available": true,
+      "gpu_name": "NVIDIA L4",
+      "vram_gb": 22.03,
+      "compute_capability": "8.9",
+      "bf16_supported": true
+    },
+    "scratch_free_gb": 234.16,
+    "artifact_free_gb": 222.45
+  },
+  "locked_precision": "tf32",
+  "envs": {
+    "tworoom": {
+      "display_name": "TwoRoom",
+      "precision_audit": {
+        "bf16_pure_weights_unsupported_in_swm_0_1_1": true,
+        "tf32": {
+          "encode_max_abs_diff": 0.016823530197143555,
+          "rollout_max_abs_diff": 0.021287918090820312,
+          "rollout_mean_cosine_vs_fp32": 0.9999990463256836,
+          "rollout_cos_drift": 9.5367431640625e-07
+        },
+        "bf16": {
+          "encode_max_abs_diff": 0.09936118125915527,
+          "rollout_max_abs_diff": 0.3786287307739258,
+          "rollout_mean_cosine_vs_fp32": 0.9996925592422485,
+          "rollout_cos_drift": 0.00030744075775146484
+        },
+        "locked_precision": "tf32",
+        "bf16_safe_under_1e3": true
+      },
+      "models": {
+        "LeWM-Official (h=1, locked)": {
+          "success_rate_pct": 85.0,
+          "ci95_pct": [
+            70.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 18.714236857999936,
+          "step_ms_per_env": 18.714236857999936,
+          "fit_time_sec": null,
+          "reg_lambda": null,
+          "spectral_radius": null,
+          "val_r2_delta_1": 0.9501804994252314,
+          "val_r2_delta_10": 0.8681761984948975,
+          "mcnemar_p_vs_official": null,
+          "delta_vs_official_pp": null,
+          "koopman_meta": null
+        },
+        "LeWM + ZeroDyn": {
+          "success_rate_pct": 15.0,
+          "ci95_pct": [
+            0.0,
+            30.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 0.9459785450003437,
+          "step_ms_per_env": 0.9459785450003437,
+          "fit_time_sec": null,
+          "reg_lambda": null,
+          "spectral_radius": null,
+          "val_r2_delta_1": -0.0002224513937187922,
+          "val_r2_delta_10": -0.002204960512460108,
+          "mcnemar_p_vs_official": 0.0001220703125,
+          "delta_vs_official_pp": -70.0,
+          "koopman_meta": null
+        },
+        "LeWM + Ridge-DMDc": {
+          "success_rate_pct": 50.0,
+          "ci95_pct": [
+            30.0,
+            70.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "replan_ms_per_env": 0.9923338870006546,
+          "step_ms_per_env": 0.9923338870006546,
+          "fit_time_sec": 0.1138049559999672,
+          "reg_lambda": 1.0,
+          "spectral_radius": 0.9970973779637167,
+          "val_r2_delta_1": 0.43569748728150737,
+          "val_r2_delta_10": 0.5266364007482645,
+          "mcnemar_p_vs_official": 0.0390625,
+          "delta_vs_official_pp": -35.0,
+          "koopman_meta": {
+            "name": "Ridge-DMDc",
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.1138049559999672,
+            "spectral_radius": 0.9970973779637167,
+            "history_len": 1,
+            "num_parameters": 38976
+          }
+        },
+        "LeWM + Bilinear-Koopman": {
+          "success_rate_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.111971951111062,
+          "step_ms_per_env": 1.111971951111062,
+          "fit_time_sec": 0.8380162299999938,
+          "reg_lambda": 10.0,
+          "spectral_radius": 0.9859803407019306,
+          "val_r2_delta_1": 0.5237629427256969,
+          "val_r2_delta_10": 0.5426064470088081,
+          "mcnemar_p_vs_official": 0.25,
+          "delta_vs_official_pp": 15.0,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.8380162299999938,
+            "spectral_radius": 0.9859803407019306,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          }
+        },
+        "LeWM + DelayK-Koopman": {
+          "success_rate_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.0693450316372979,
+          "step_ms_per_env": 1.0693450316372979,
+          "fit_time_sec": 0.8865477209999426,
+          "reg_lambda": 100.0,
+          "spectral_radius": 1.0060705263799228,
+          "val_r2_delta_1": 0.49597096634180027,
+          "val_r2_delta_10": 0.5368104331909784,
+          "mcnemar_p_vs_official": 0.25,
+          "delta_vs_official_pp": 15.0,
+          "koopman_meta": {
+            "name": "DelayK-Koopman",
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.8865477209999426,
+            "spectral_radius": 1.0060705263799228,
+            "history_len": 3,
+            "num_parameters": 239424,
+            "bilinear_rank": 64
+          }
+        },
+        "Frozen-DINOv2 (CLS-PCA192) + Bilinear-Koopman": {
+          "success_rate_pct": 90.0,
+          "ci95_pct": [
+            75.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.089588397000739,
+          "step_ms_per_env": 1.089588397000739,
+          "fit_time_sec": 0.8656044309999515,
+          "reg_lambda": 100.0,
+          "spectral_radius": 0.9878082152132645,
+          "val_r2_delta_1": 0.6055906950489809,
+          "val_r2_delta_10": 0.676964872184963,
+          "mcnemar_p_vs_official": 1.0,
+          "delta_vs_official_pp": 5.0,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.8656044309999515,
+            "spectral_radius": 0.9878082152132645,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          }
+        },
+        "Frozen-DINOv2 (Spatial-PCA192) + Bilinear-Koopman": {
+          "success_rate_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.0599385722517725,
+          "step_ms_per_env": 1.0599385722517725,
+          "fit_time_sec": 0.5492324869999266,
+          "reg_lambda": 0.0001,
+          "spectral_radius": 0.9878434657920709,
+          "val_r2_delta_1": 0.6841520874017362,
+          "val_r2_delta_10": 0.797494137133841,
+          "mcnemar_p_vs_official": 0.25,
+          "delta_vs_official_pp": 15.0,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.5492324869999266,
+            "spectral_radius": 0.9878434657920709,
+            "history_len": 1,
+            "num_parameters": 161856,
+            "pca_rank": 64
+          }
+        }
+      },
+      "locked_decisions": {
+        "locked_history_len": 1,
+        "lewm_sr_h1": 85.0,
+        "lewm_sr_h3": 85.0,
+        "bilinear_lambda": 10.0,
+        "bilinear_standardize": false,
+        "bilinear_pca_rank": 192,
+        "bilinear_clamp": null,
+        "bilinear_rho": 0.9859803407019306,
+        "locked_dinov2_mode": "spatial_pca192",
+        "dinov2_cls_sr": 90.0,
+        "dinov2_spatial_sr": 100.0
+      },
+      "selection_grids": {
+        "ridge_dmdc": [
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "val_rollout_mse": 0.901525011256783,
+            "spectral_radius": 0.997100819699559,
+            "fit_time_sec": 0.09379038400004447
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "val_rollout_mse": 0.9015249886498612,
+            "spectral_radius": 0.9971008166013142,
+            "fit_time_sec": 0.10187321899991275
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "val_rollout_mse": 0.9015247639006791,
+            "spectral_radius": 0.997100785619005,
+            "fit_time_sec": 0.11007115600000361
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "val_rollout_mse": 0.9015226450726236,
+            "spectral_radius": 0.9971004757994316,
+            "fit_time_sec": 0.1081652310000436
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "val_rollout_mse": 0.9015117121473601,
+            "spectral_radius": 0.9970973779637167,
+            "fit_time_sec": 0.1138049559999672
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "val_rollout_mse": 0.9016945664848003,
+            "spectral_radius": 0.9970664356144895,
+            "fit_time_sec": 0.1129044880000265
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "val_rollout_mse": 0.903437384758164,
+            "spectral_radius": 0.9967606364931016,
+            "fit_time_sec": 0.11852534499996636
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "val_rollout_mse": 0.9081246764307827,
+            "spectral_radius": 0.995896061229778,
+            "fit_time_sec": 0.11904216300001735
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": true,
+            "val_rollout_mse": 0.9298220126234408,
+            "spectral_radius": 0.9995646044919152,
+            "fit_time_sec": 0.10620705600001656
+          }
+        ],
+        "bilinear_koopman": [
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8264837742806203,
+            "spectral_radius": 0.98429204262547,
+            "fit_time_sec": 1.6550554779998947
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8264815055983539,
+            "spectral_radius": 0.9842922638340046,
+            "fit_time_sec": 1.884296830999915
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8264588915878208,
+            "spectral_radius": 0.9842944745832021,
+            "fit_time_sec": 0.8533411510001088
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8262397736079261,
+            "spectral_radius": 0.9843164496018653,
+            "fit_time_sec": 0.8402972930000487
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8245663812801679,
+            "spectral_radius": 0.9845240042804938,
+            "fit_time_sec": 0.8444435449999901
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8202770246074751,
+            "spectral_radius": 0.9859219074216662,
+            "fit_time_sec": 0.8530793189999031
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8215382974852096,
+            "spectral_radius": 0.9898776046417919,
+            "fit_time_sec": 0.9281276700000944
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8316791047140679,
+            "spectral_radius": 0.9972031255623774,
+            "fit_time_sec": 0.8687952850000329
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8598832136872032,
+            "spectral_radius": 0.9995908630681445,
+            "fit_time_sec": 0.8853543389999459
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8495601930387796,
+            "spectral_radius": 1.0103954772298562,
+            "fit_time_sec": 0.6128776019999123
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8495601206803468,
+            "spectral_radius": 1.01039546959434,
+            "fit_time_sec": 0.5153238960000408
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8495593991944019,
+            "spectral_radius": 1.0103953932398737,
+            "fit_time_sec": 0.639479166000001
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.849552388835304,
+            "spectral_radius": 1.0103946297634363,
+            "fit_time_sec": 1.5376890860000003
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8494985817880426,
+            "spectral_radius": 1.010387001823782,
+            "fit_time_sec": 2.07558093199998
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.849456301214752,
+            "spectral_radius": 1.0103113916101136,
+            "fit_time_sec": 0.5178959229999691
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8508616510304834,
+            "spectral_radius": 1.009611644520556,
+            "fit_time_sec": 0.5399807359999613
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8550298147918572,
+            "spectral_radius": 1.0049956750892388,
+            "fit_time_sec": 0.4717487990000109
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8727201488755963,
+            "spectral_radius": 0.999585267315183,
+            "fit_time_sec": 0.5368908269999793
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8596072657921222,
+            "spectral_radius": 1.0041573925659741,
+            "fit_time_sec": 0.43583700800002134
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8596072331540877,
+            "spectral_radius": 1.0041573885473027,
+            "fit_time_sec": 0.41283807499996783
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8596069083966263,
+            "spectral_radius": 1.004157348360833,
+            "fit_time_sec": 0.40022052699998767
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8596038185516695,
+            "spectral_radius": 1.0041569465104223,
+            "fit_time_sec": 0.3788905760000034
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8595852032807694,
+            "spectral_radius": 1.0041529294445088,
+            "fit_time_sec": 0.3766386779999493
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.859734140104653,
+            "spectral_radius": 1.004112901343579,
+            "fit_time_sec": 0.3712332329999981
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8615832545411164,
+            "spectral_radius": 1.003725779188074,
+            "fit_time_sec": 0.3991552310000088
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8666288011027905,
+            "spectral_radius": 1.0006912191589594,
+            "fit_time_sec": 0.4398397520000117
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8869922525542178,
+            "spectral_radius": 0.9995749850528795,
+            "fit_time_sec": 0.41612525299990466
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8264837687575958,
+            "spectral_radius": 0.9843588159388638,
+            "fit_time_sec": 0.8414896410000665
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8264814503992132,
+            "spectral_radius": 0.9843590385357479,
+            "fit_time_sec": 2.010232121000058
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.826458342692647,
+            "spectral_radius": 0.9843612630920144,
+            "fit_time_sec": 1.89712324300001
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.826234578533713,
+            "spectral_radius": 0.9843833687124534,
+            "fit_time_sec": 0.8391195469999957
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8245335194860158,
+            "spectral_radius": 0.9845916185668844,
+            "fit_time_sec": 0.8253627639999195
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8202405518076769,
+            "spectral_radius": 0.9859803407019306,
+            "fit_time_sec": 0.8380162299999938
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8216197033791961,
+            "spectral_radius": 0.9898635204567795,
+            "fit_time_sec": 0.8451889420000498
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8323218746362429,
+            "spectral_radius": 0.9966804901485514,
+            "fit_time_sec": 0.840522338000028
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8622152841258479,
+            "spectral_radius": 0.9995978990412849,
+            "fit_time_sec": 0.8746572649999962
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8481825402361738,
+            "spectral_radius": 1.0103203014157611,
+            "fit_time_sec": 0.540843662000043
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8481824678706942,
+            "spectral_radius": 1.0103202916646015,
+            "fit_time_sec": 0.584465780999949
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8481817464097324,
+            "spectral_radius": 1.0103201941540043,
+            "fit_time_sec": 0.5482620759999008
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8481747455409603,
+            "spectral_radius": 1.0103192191477954,
+            "fit_time_sec": 0.6240304929999638
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8481217201201192,
+            "spectral_radius": 1.0103094790359788,
+            "fit_time_sec": 0.6585749690000284
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8480987503391951,
+            "spectral_radius": 1.0102130534898137,
+            "fit_time_sec": 1.3693583799999942
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8495960801120883,
+            "spectral_radius": 1.009331031108979,
+            "fit_time_sec": 2.051556038000058
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8540115466092887,
+            "spectral_radius": 1.0040604276249931,
+            "fit_time_sec": 0.5311295239999936
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8727533158016744,
+            "spectral_radius": 0.9995915480751211,
+            "fit_time_sec": 0.547568487000035
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8607748715436219,
+            "spectral_radius": 1.004935768479506,
+            "fit_time_sec": 0.4732895130000543
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8607748330110384,
+            "spectral_radius": 1.004935762090789,
+            "fit_time_sec": 0.4610816489999934
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8607744495173038,
+            "spectral_radius": 1.004935698203962,
+            "fit_time_sec": 0.44196144900001855
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8607707926292811,
+            "spectral_radius": 1.004935059370435,
+            "fit_time_sec": 0.43156603900001755
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.860748066314799,
+            "spectral_radius": 1.0049286745144623,
+            "fit_time_sec": 0.41131399099992905
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8608900598399486,
+            "spectral_radius": 1.0048651703844533,
+            "fit_time_sec": 0.42014953099999275
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8626980872119149,
+            "spectral_radius": 1.0042615575639466,
+            "fit_time_sec": 0.41428706400006376
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8675262823538956,
+            "spectral_radius": 1.000092407444052,
+            "fit_time_sec": 0.4045118450000018
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.8881464341685249,
+            "spectral_radius": 0.9995824224599459,
+            "fit_time_sec": 0.5092427430000726
+          }
+        ],
+        "delay_koopman": [
+          {
+            "reg_lambda": 0.0001,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.8967842177255841,
+            "spectral_radius": 0.9959434463414204,
+            "fit_time_sec": 0.43704728700004125
+          },
+          {
+            "reg_lambda": 0.001,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.8967837159807495,
+            "spectral_radius": 0.9959434115836516,
+            "fit_time_sec": 0.51876736600002
+          },
+          {
+            "reg_lambda": 0.01,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.8967787097125107,
+            "spectral_radius": 0.9959430638962989,
+            "fit_time_sec": 0.511163836000037
+          },
+          {
+            "reg_lambda": 0.1,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.8967297350567227,
+            "spectral_radius": 0.995939576502319,
+            "fit_time_sec": 0.4292414420000341
+          },
+          {
+            "reg_lambda": 1.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.8963259841957911,
+            "spectral_radius": 0.9959040065808347,
+            "fit_time_sec": 0.44736572099998284
+          },
+          {
+            "reg_lambda": 10.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.8949146912168543,
+            "spectral_radius": 0.9955720264464595,
+            "fit_time_sec": 0.42363477499998226
+          },
+          {
+            "reg_lambda": 100.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.894679349392742,
+            "spectral_radius": 0.9941389488902678,
+            "fit_time_sec": 0.48786056699998426
+          },
+          {
+            "reg_lambda": 1000.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.8971647507736781,
+            "spectral_radius": 0.9948371349669747,
+            "fit_time_sec": 0.4323093100000506
+          },
+          {
+            "reg_lambda": 10000.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.9089243186294632,
+            "spectral_radius": 0.9994743664518826,
+            "fit_time_sec": 0.47020035299999563
+          },
+          {
+            "reg_lambda": 0.0001,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.8588433469913878,
+            "spectral_radius": 0.9976221262691244,
+            "fit_time_sec": 0.7900523380000095
+          },
+          {
+            "reg_lambda": 0.001,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.8588428322930696,
+            "spectral_radius": 0.997622141101197,
+            "fit_time_sec": 0.8324381859999903
+          },
+          {
+            "reg_lambda": 0.01,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.858837698090906,
+            "spectral_radius": 0.997622289259623,
+            "fit_time_sec": 0.7971361339999703
+          },
+          {
+            "reg_lambda": 0.1,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.8587875973622796,
+            "spectral_radius": 0.9976237544331341,
+            "fit_time_sec": 2.4065500419999353
+          },
+          {
+            "reg_lambda": 1.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.8583831200986503,
+            "spectral_radius": 0.9976367184620866,
+            "fit_time_sec": 0.8510214340000175
+          },
+          {
+            "reg_lambda": 10.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.8570960781941253,
+            "spectral_radius": 0.9976802137015391,
+            "fit_time_sec": 0.7880134799999041
+          },
+          {
+            "reg_lambda": 100.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.8571314990736981,
+            "spectral_radius": 0.9975938226393363,
+            "fit_time_sec": 0.8035696150000149
+          },
+          {
+            "reg_lambda": 1000.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.8601862698306162,
+            "spectral_radius": 0.9954291680133579,
+            "fit_time_sec": 0.7828336129999798
+          },
+          {
+            "reg_lambda": 10000.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.8731096188155745,
+            "spectral_radius": 0.9994856592561957,
+            "fit_time_sec": 0.7895531599999686
+          },
+          {
+            "reg_lambda": 0.0001,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.8509493141367183,
+            "spectral_radius": 1.0053512657466843,
+            "fit_time_sec": 0.9074697900000501
+          },
+          {
+            "reg_lambda": 0.001,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.8509486617241152,
+            "spectral_radius": 1.0053513219527743,
+            "fit_time_sec": 1.6703265690000535
+          },
+          {
+            "reg_lambda": 0.01,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.8509421532800246,
+            "spectral_radius": 1.0053518838696056,
+            "fit_time_sec": 1.0603965629999266
+          },
+          {
+            "reg_lambda": 0.1,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.8508785927703939,
+            "spectral_radius": 1.0053574878717224,
+            "fit_time_sec": 0.8894435810000232
+          },
+          {
+            "reg_lambda": 1.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.8503620346649329,
+            "spectral_radius": 1.0054114896538962,
+            "fit_time_sec": 0.8858976470000925
+          },
+          {
+            "reg_lambda": 10.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.8486164433613956,
+            "spectral_radius": 1.0057481750036834,
+            "fit_time_sec": 0.9018451680000226
+          },
+          {
+            "reg_lambda": 100.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.8477112152471142,
+            "spectral_radius": 1.0060705263799228,
+            "fit_time_sec": 0.8865477209999426
+          },
+          {
+            "reg_lambda": 1000.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.849104470318138,
+            "spectral_radius": 1.0021184751317962,
+            "fit_time_sec": 0.8952630539999973
+          },
+          {
+            "reg_lambda": 10000.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.8599799315419194,
+            "spectral_radius": 0.9994951815246713,
+            "fit_time_sec": 1.1934983410000086
+          }
+        ]
+      }
+    },
+    "pusht": {
+      "display_name": "PushT",
+      "precision_audit": {
+        "bf16_pure_weights_unsupported_in_swm_0_1_1": true,
+        "tf32": {
+          "encode_max_abs_diff": 0.001495361328125,
+          "rollout_max_abs_diff": 0.005295991897583008,
+          "rollout_mean_cosine_vs_fp32": 0.9999998807907104,
+          "rollout_cos_drift": 1.1920928955078125e-07
+        },
+        "bf16": {
+          "encode_max_abs_diff": 0.015172481536865234,
+          "rollout_max_abs_diff": 0.061263591051101685,
+          "rollout_mean_cosine_vs_fp32": 0.9999794960021973,
+          "rollout_cos_drift": 2.0503997802734375e-05
+        },
+        "locked_precision": "tf32",
+        "bf16_safe_under_1e3": true
+      },
+      "models": {
+        "LeWM-Official (h=3, locked)": {
+          "success_rate_pct": 90.0,
+          "ci95_pct": [
+            75.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 18.25659275499811,
+          "step_ms_per_env": 18.25659275499811,
+          "fit_time_sec": null,
+          "reg_lambda": null,
+          "spectral_radius": null,
+          "val_r2_delta_1": 0.9578893600940347,
+          "val_r2_delta_10": 0.8832944321703073,
+          "mcnemar_p_vs_official": null,
+          "delta_vs_official_pp": null,
+          "koopman_meta": null
+        },
+        "LeWM + ZeroDyn": {
+          "success_rate_pct": 5.0,
+          "ci95_pct": [
+            0.0,
+            15.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 0.937485155000104,
+          "step_ms_per_env": 0.937485155000104,
+          "fit_time_sec": null,
+          "reg_lambda": null,
+          "spectral_radius": null,
+          "val_r2_delta_1": -0.00170791150025984,
+          "val_r2_delta_10": -0.004001023632415501,
+          "mcnemar_p_vs_official": 1.52587890625e-05,
+          "delta_vs_official_pp": -85.0,
+          "koopman_meta": null
+        },
+        "LeWM + Ridge-DMDc": {
+          "success_rate_pct": 15.0,
+          "ci95_pct": [
+            0.0,
+            30.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 1.0502298169958522,
+          "step_ms_per_env": 1.0502298169958522,
+          "fit_time_sec": 0.13053871700003583,
+          "reg_lambda": 0.0001,
+          "spectral_radius": 1.0033615328490197,
+          "val_r2_delta_1": 0.25346955502834867,
+          "val_r2_delta_10": 0.4717868280719778,
+          "mcnemar_p_vs_official": 6.103515625e-05,
+          "delta_vs_official_pp": -75.0,
+          "koopman_meta": {
+            "name": "Ridge-DMDc",
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.13053871700003583,
+            "spectral_radius": 1.0033615328490197,
+            "history_len": 1,
+            "num_parameters": 38976
+          }
+        },
+        "LeWM + Bilinear-Koopman": {
+          "success_rate_pct": 55.00000000000001,
+          "ci95_pct": [
+            35.0,
+            75.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.1191009390017825,
+          "step_ms_per_env": 1.1191009390017825,
+          "fit_time_sec": 1.1599990919999073,
+          "reg_lambda": 1000.0,
+          "spectral_radius": 1.0142228427490134,
+          "val_r2_delta_1": 0.5361708615402276,
+          "val_r2_delta_10": 0.4067151219325813,
+          "mcnemar_p_vs_official": 0.015625,
+          "delta_vs_official_pp": -34.99999999999999,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.1599990919999073,
+            "spectral_radius": 1.0142228427490134,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          }
+        },
+        "LeWM + DelayK-Koopman": {
+          "success_rate_pct": 20.0,
+          "ci95_pct": [
+            5.0,
+            40.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.1008771709975917,
+          "step_ms_per_env": 1.1008771709975917,
+          "fit_time_sec": 1.2344913860001725,
+          "reg_lambda": 10.0,
+          "spectral_radius": 1.0094739186317514,
+          "val_r2_delta_1": 0.5748065754974255,
+          "val_r2_delta_10": 0.5225117909632145,
+          "mcnemar_p_vs_official": 0.0001220703125,
+          "delta_vs_official_pp": -70.0,
+          "koopman_meta": {
+            "name": "DelayK-Koopman",
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.2344913860001725,
+            "spectral_radius": 1.0094739186317514,
+            "history_len": 3,
+            "num_parameters": 239424,
+            "bilinear_rank": 64
+          }
+        },
+        "Frozen-DINOv2 (CLS-PCA192) + Bilinear-Koopman": {
+          "success_rate_pct": 25.0,
+          "ci95_pct": [
+            10.0,
+            45.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 1.170771689997764,
+          "step_ms_per_env": 1.170771689997764,
+          "fit_time_sec": 1.066879751000215,
+          "reg_lambda": 1000.0,
+          "spectral_radius": 0.9532908247742109,
+          "val_r2_delta_1": 0.34631324943147257,
+          "val_r2_delta_10": 0.4764071611233781,
+          "mcnemar_p_vs_official": 0.000244140625,
+          "delta_vs_official_pp": -65.0,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.066879751000215,
+            "spectral_radius": 0.9532908247742109,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          }
+        },
+        "Frozen-DINOv2 (Spatial-PCA192) + Bilinear-Koopman": {
+          "success_rate_pct": 25.0,
+          "ci95_pct": [
+            5.0,
+            45.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 1.1685495179976897,
+          "step_ms_per_env": 1.1685495179976897,
+          "fit_time_sec": 0.9972302670003046,
+          "reg_lambda": 1000.0,
+          "spectral_radius": 0.9801149690493967,
+          "val_r2_delta_1": 0.41092380551508456,
+          "val_r2_delta_10": 0.5807190919620087,
+          "mcnemar_p_vs_official": 0.000244140625,
+          "delta_vs_official_pp": -65.0,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.9972302670003046,
+            "spectral_radius": 0.9801149690493967,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          }
+        }
+      },
+      "locked_decisions": {
+        "locked_history_len": 3,
+        "lewm_sr_h1": 85.0,
+        "lewm_sr_h3": 90.0,
+        "bilinear_lambda": 1000.0,
+        "bilinear_standardize": true,
+        "bilinear_pca_rank": 192,
+        "bilinear_clamp": null,
+        "bilinear_rho": 1.0142228427490134,
+        "locked_dinov2_mode": "spatial_pca192",
+        "dinov2_cls_sr": 25.0,
+        "dinov2_spatial_sr": 25.0
+      },
+      "selection_grids": {
+        "ridge_dmdc": [
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "val_rollout_mse": 0.6704785478751119,
+            "spectral_radius": 1.0033615328490197,
+            "fit_time_sec": 0.13053871700003583
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "val_rollout_mse": 0.6704785703169396,
+            "spectral_radius": 1.0033615252985073,
+            "fit_time_sec": 0.1435294600000816
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "val_rollout_mse": 0.6704787950783269,
+            "spectral_radius": 1.003361449793405,
+            "fit_time_sec": 0.13879193399998258
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "val_rollout_mse": 0.6704810768043391,
+            "spectral_radius": 1.0033606947508988,
+            "fit_time_sec": 0.1384597239998584
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "val_rollout_mse": 0.6705071184324014,
+            "spectral_radius": 1.0033531451709425,
+            "fit_time_sec": 0.13616566600012447
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "val_rollout_mse": 0.6709748993624692,
+            "spectral_radius": 1.003277730389569,
+            "fit_time_sec": 0.13777362700011508
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "val_rollout_mse": 0.6779887833751012,
+            "spectral_radius": 1.0025288358630053,
+            "fit_time_sec": 0.14127569399988715
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "val_rollout_mse": 0.703153258129514,
+            "spectral_radius": 0.9970928031380193,
+            "fit_time_sec": 0.1364933849999943
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": true,
+            "val_rollout_mse": 0.7576064408511164,
+            "spectral_radius": 0.9995424207195963,
+            "fit_time_sec": 0.1416932449997148
+          }
+        ],
+        "bilinear_koopman": [
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7218589789514348,
+            "spectral_radius": 1.0329928598979423,
+            "fit_time_sec": 2.4040333640000426
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.7139207230200608,
+            "spectral_radius": 1.0329928598979423,
+            "fit_time_sec": 2.4040333640000426
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7217479594813778,
+            "spectral_radius": 1.0329932159393433,
+            "fit_time_sec": 1.5492439610002293
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.7138278618151559,
+            "spectral_radius": 1.0329932159393433,
+            "fit_time_sec": 1.5492439610002293
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7206566190280622,
+            "spectral_radius": 1.0329967319238984,
+            "fit_time_sec": 1.0532353089997741
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.712914605275535,
+            "spectral_radius": 1.0329967319238984,
+            "fit_time_sec": 1.0532353089997741
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7113229680019404,
+            "spectral_radius": 1.0330277135973276,
+            "fit_time_sec": 1.0926986659997056
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.7050315753232135,
+            "spectral_radius": 1.0330277135973276,
+            "fit_time_sec": 1.0926986659997056
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6736769776778424,
+            "spectral_radius": 1.0331300941108859,
+            "fit_time_sec": 1.0168628940000417
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.6709826473230873,
+            "spectral_radius": 1.0331300941108859,
+            "fit_time_sec": 1.0168628940000417
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6322040100888069,
+            "spectral_radius": 1.0325224257122578,
+            "fit_time_sec": 1.003151569000238
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.6304523859234725,
+            "spectral_radius": 1.0325224257122578,
+            "fit_time_sec": 1.003151569000238
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6095438612104227,
+            "spectral_radius": 1.0277636881198926,
+            "fit_time_sec": 1.0543628000000353
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.6086301145270763,
+            "spectral_radius": 1.0277636881198926,
+            "fit_time_sec": 1.0543628000000353
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6055416671861016,
+            "spectral_radius": 1.0142228427490134,
+            "fit_time_sec": 1.1599990919999073
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": true,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6231182161131931,
+            "spectral_radius": 1.0003652467182345,
+            "fit_time_sec": 2.259450460000153
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6236781402246473,
+            "spectral_radius": 1.0116683860822069,
+            "fit_time_sec": 1.118177939999896
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6236777337046697,
+            "spectral_radius": 1.0116683601086367,
+            "fit_time_sec": 0.704882768999596
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6236736708762675,
+            "spectral_radius": 1.0116681003815715,
+            "fit_time_sec": 0.724859708999702
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6236332785209738,
+            "spectral_radius": 1.0116655039780136,
+            "fit_time_sec": 0.7065984020000542
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6232518022796291,
+            "spectral_radius": 1.0116396262792953,
+            "fit_time_sec": 0.6199756089999937
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6209396286266977,
+            "spectral_radius": 1.0113891195763687,
+            "fit_time_sec": 0.6843293769998127
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6228298128452475,
+            "spectral_radius": 1.0094665535295897,
+            "fit_time_sec": 0.6919160289999127
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6405158689143673,
+            "spectral_radius": 1.0032985131359788,
+            "fit_time_sec": 0.6873770189999959
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": true,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6777806524816251,
+            "spectral_radius": 0.9997927294309894,
+            "fit_time_sec": 0.694954227999915
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6426050016318621,
+            "spectral_radius": 0.9981015137289696,
+            "fit_time_sec": 0.51796681299993
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6426048711677896,
+            "spectral_radius": 0.9981015031095621,
+            "fit_time_sec": 0.47567804499976774
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6426035674995239,
+            "spectral_radius": 0.9981013969157319,
+            "fit_time_sec": 1.6918583309998212
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6425906275853802,
+            "spectral_radius": 0.9981003349955949,
+            "fit_time_sec": 1.746939816000122
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6424704541648201,
+            "spectral_radius": 0.9980897176236914,
+            "fit_time_sec": 0.5032350450001104
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.641899521805222,
+            "spectral_radius": 0.9979837372874597,
+            "fit_time_sec": 0.5027030710002691
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6469611573870625,
+            "spectral_radius": 0.9969562372671757,
+            "fit_time_sec": 0.46836517300016567
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6698662346976666,
+            "spectral_radius": 0.996324467107149,
+            "fit_time_sec": 0.5097113219999301
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": true,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.717730571944886,
+            "spectral_radius": 0.9995854140916896,
+            "fit_time_sec": 0.5338760499998898
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7218591345322928,
+            "spectral_radius": 1.0328066148120099,
+            "fit_time_sec": 1.0274457659998006
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.7139208401604803,
+            "spectral_radius": 1.0328066148120099,
+            "fit_time_sec": 1.0274457659998006
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7217495094943627,
+            "spectral_radius": 1.0328069127794424,
+            "fit_time_sec": 1.0376748200001202
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.7138290290304141,
+            "spectral_radius": 1.0328069127794424,
+            "fit_time_sec": 1.0376748200001202
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7206715570996938,
+            "spectral_radius": 1.0328098585313168,
+            "fit_time_sec": 1.0626250719997188
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.7129258713794558,
+            "spectral_radius": 1.0328098585313168,
+            "fit_time_sec": 1.0626250719997188
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7114297296446292,
+            "spectral_radius": 1.0328361023816202,
+            "fit_time_sec": 1.047473027000251
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.7051140555418858,
+            "spectral_radius": 1.0328361023816202,
+            "fit_time_sec": 1.047473027000251
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6738373395251663,
+            "spectral_radius": 1.0329311643941426,
+            "fit_time_sec": 1.9119299239996508
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.6711403355111227,
+            "spectral_radius": 1.0329311643941426,
+            "fit_time_sec": 1.9119299239996508
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6322887894958977,
+            "spectral_radius": 1.0323202917987901,
+            "fit_time_sec": 1.2072254720001183
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.6305730550325136,
+            "spectral_radius": 1.0323202917987901,
+            "fit_time_sec": 1.2072254720001183
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6095698023057331,
+            "spectral_radius": 1.027276764477361,
+            "fit_time_sec": 1.0860415309998643
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": 2.5,
+            "val_rollout_mse": 0.6086286758180999,
+            "spectral_radius": 1.027276764477361,
+            "fit_time_sec": 1.0860415309998643
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6059872735237516,
+            "spectral_radius": 1.0140199509786267,
+            "fit_time_sec": 1.0368379639999148
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": false,
+            "pca_rank": 192,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6233315215793972,
+            "spectral_radius": 1.000341838985525,
+            "fit_time_sec": 1.0429115530000672
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6235513872365667,
+            "spectral_radius": 1.0078637389284035,
+            "fit_time_sec": 0.5176935919998868
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.623550943938672,
+            "spectral_radius": 1.007863720934946,
+            "fit_time_sec": 0.701773602999765
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6235465135561394,
+            "spectral_radius": 1.007863541006866,
+            "fit_time_sec": 0.6164867630000117
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6235024680386961,
+            "spectral_radius": 1.0078617423771485,
+            "fit_time_sec": 0.62859424699991
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6230865807112197,
+            "spectral_radius": 1.0078438209020768,
+            "fit_time_sec": 0.5995805649999966
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6205661143999217,
+            "spectral_radius": 1.0076708128636211,
+            "fit_time_sec": 1.6956268469998577
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6223399486483763,
+            "spectral_radius": 1.0063751164116497,
+            "fit_time_sec": 1.8719553500000075
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6402561482569811,
+            "spectral_radius": 1.0025575874608146,
+            "fit_time_sec": 0.6943130879999444
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": false,
+            "pca_rank": 64,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6755705817580412,
+            "spectral_radius": 0.9998198939625395,
+            "fit_time_sec": 0.5917002419996606
+          },
+          {
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6426845736927141,
+            "spectral_radius": 0.9877396908130586,
+            "fit_time_sec": 0.5240253850001864
+          },
+          {
+            "reg_lambda": 0.001,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6426844314782862,
+            "spectral_radius": 0.9877396786694992,
+            "fit_time_sec": 0.4760602370001834
+          },
+          {
+            "reg_lambda": 0.01,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6426830102787634,
+            "spectral_radius": 0.987739557225135,
+            "fit_time_sec": 0.4623579949998202
+          },
+          {
+            "reg_lambda": 0.1,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6426688923123254,
+            "spectral_radius": 0.9877383419092692,
+            "fit_time_sec": 0.4591372709996904
+          },
+          {
+            "reg_lambda": 1.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6425366925725335,
+            "spectral_radius": 0.9877261008207571,
+            "fit_time_sec": 0.5060953550000704
+          },
+          {
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6418385589049852,
+            "spectral_radius": 0.9875941280345883,
+            "fit_time_sec": 0.4933913830000165
+          },
+          {
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6463679628063632,
+            "spectral_radius": 0.9855770684234869,
+            "fit_time_sec": 0.4206209949998083
+          },
+          {
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.6690907493672303,
+            "spectral_radius": 0.9962138325335744,
+            "fit_time_sec": 0.45125083100037955
+          },
+          {
+            "reg_lambda": 10000.0,
+            "standardize": false,
+            "pca_rank": 32,
+            "max_z_norm_factor": null,
+            "val_rollout_mse": 0.7155019567737431,
+            "spectral_radius": 0.9996124234727052,
+            "fit_time_sec": 0.5242919309998797
+          }
+        ],
+        "delay_koopman": [
+          {
+            "reg_lambda": 0.0001,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.5722876050413673,
+            "spectral_radius": 1.00612067248891,
+            "fit_time_sec": 0.6137501260000136
+          },
+          {
+            "reg_lambda": 0.001,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.5722874806333003,
+            "spectral_radius": 1.0061207478702512,
+            "fit_time_sec": 0.6398740889999317
+          },
+          {
+            "reg_lambda": 0.01,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.5722862706490018,
+            "spectral_radius": 1.006121499817301,
+            "fit_time_sec": 0.6394444790003035
+          },
+          {
+            "reg_lambda": 0.1,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.5722773346752585,
+            "spectral_radius": 1.006128834448026,
+            "fit_time_sec": 0.5397235180003008
+          },
+          {
+            "reg_lambda": 1.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.5723625423705843,
+            "spectral_radius": 1.0061857074165907,
+            "fit_time_sec": 0.5992643329996099
+          },
+          {
+            "reg_lambda": 10.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.5745282403210442,
+            "spectral_radius": 1.0061794703777294,
+            "fit_time_sec": 0.507208811000055
+          },
+          {
+            "reg_lambda": 100.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.5834530057707628,
+            "spectral_radius": 1.0048003204346618,
+            "fit_time_sec": 0.5737347930003125
+          },
+          {
+            "reg_lambda": 1000.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.6035926108468791,
+            "spectral_radius": 0.9988966151593174,
+            "fit_time_sec": 0.5136399250000068
+          },
+          {
+            "reg_lambda": 10000.0,
+            "bilinear_rank": 0,
+            "val_rollout_mse": 0.6389524231134421,
+            "spectral_radius": 0.9988961907167853,
+            "fit_time_sec": 0.524120443999891
+          },
+          {
+            "reg_lambda": 0.0001,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.5481905379719828,
+            "spectral_radius": 1.0057162668232986,
+            "fit_time_sec": 0.9455767100002959
+          },
+          {
+            "reg_lambda": 0.001,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.5481899222121256,
+            "spectral_radius": 1.0057160671975927,
+            "fit_time_sec": 1.005656062000071
+          },
+          {
+            "reg_lambda": 0.01,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.548183820038024,
+            "spectral_radius": 1.0057140758216974,
+            "fit_time_sec": 2.2955677340000875
+          },
+          {
+            "reg_lambda": 0.1,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.5481279720333242,
+            "spectral_radius": 1.0056946371413726,
+            "fit_time_sec": 0.9871823250000489
+          },
+          {
+            "reg_lambda": 1.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.5478715601537487,
+            "spectral_radius": 1.0055369708125987,
+            "fit_time_sec": 0.9690940870000304
+          },
+          {
+            "reg_lambda": 10.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.5489210333043415,
+            "spectral_radius": 1.0048810823771197,
+            "fit_time_sec": 0.9570620280001094
+          },
+          {
+            "reg_lambda": 100.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.555687907554468,
+            "spectral_radius": 1.0028520576333564,
+            "fit_time_sec": 0.9639491319999252
+          },
+          {
+            "reg_lambda": 1000.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.5727754789301178,
+            "spectral_radius": 0.9956951654663648,
+            "fit_time_sec": 0.9416133069998978
+          },
+          {
+            "reg_lambda": 10000.0,
+            "bilinear_rank": 32,
+            "val_rollout_mse": 0.6053243074805282,
+            "spectral_radius": 0.9989900411266579,
+            "fit_time_sec": 1.23917428499999
+          },
+          {
+            "reg_lambda": 0.0001,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.5408316492567888,
+            "spectral_radius": 1.012368170312248,
+            "fit_time_sec": 2.730634744999861
+          },
+          {
+            "reg_lambda": 0.001,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.5408301513353755,
+            "spectral_radius": 1.0123676614886863,
+            "fit_time_sec": 1.1094041780002044
+          },
+          {
+            "reg_lambda": 0.01,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.5408152701170679,
+            "spectral_radius": 1.012362575158577,
+            "fit_time_sec": 1.0963456300000871
+          },
+          {
+            "reg_lambda": 0.1,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.540675624156943,
+            "spectral_radius": 1.0123119267235303,
+            "fit_time_sec": 1.1410636049999994
+          },
+          {
+            "reg_lambda": 1.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.5398257074544613,
+            "spectral_radius": 1.0118394582130192,
+            "fit_time_sec": 1.0872761539999374
+          },
+          {
+            "reg_lambda": 10.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.5389281165813803,
+            "spectral_radius": 1.0094739186317514,
+            "fit_time_sec": 1.2344913860001725
+          },
+          {
+            "reg_lambda": 100.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.5415228865507615,
+            "spectral_radius": 1.005281795040834,
+            "fit_time_sec": 2.38724892800019
+          },
+          {
+            "reg_lambda": 1000.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.5510867841218814,
+            "spectral_radius": 0.9957230651897642,
+            "fit_time_sec": 1.1246941250001328
+          },
+          {
+            "reg_lambda": 10000.0,
+            "bilinear_rank": 64,
+            "val_rollout_mse": 0.5749009138399299,
+            "spectral_radius": 0.9990654626668755,
+            "fit_time_sec": 1.1106758129999434
+          }
+        ]
+      }
+    }
+  },
+  "warnings": [],
+  "overall_passed": true
+}

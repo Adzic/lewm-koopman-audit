@@ -1,3 +1,5 @@
+# Prebuilt MuJoCo wheels; dm-control and ogbench are installed with --no-deps
+# in Cell 2 to skip unused `labmaze` (which lacks a Python 3.13 wheel).
 mujoco>=3.1.0
-dm-control>=1.0.18
-ogbench>=1.0.0
+dm-env>=1.6
+glfw>=2.5.0
