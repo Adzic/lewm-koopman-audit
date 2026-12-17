@@ -1,0 +1,3 @@
+upstream_repo=https://github.com/lucas-maes/le-wm
+upstream_commit=8edfeb336732b5f3ce7b8b210d0ba370a09e2cac
+stable_worldmodel_version=0.1.1

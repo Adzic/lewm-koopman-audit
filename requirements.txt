@@ -1,0 +1,12 @@
+stable-worldmodel[train,env]==0.1.1
+stable-pretraining>=0.1.8
+zstandard>=0.22.0
+h5py>=3.10.0
+hdf5plugin>=4.4.0
+huggingface_hub>=0.25.0
+transformers>=4.44.0
+scikit-learn>=1.4.0
+scipy>=1.12.0
+matplotlib>=3.8.0
+imageio[ffmpeg]>=2.34.0
+pytest>=8.0.0

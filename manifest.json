@@ -1,0 +1,37 @@
+{
+  "project": "lewm-koopman-audit",
+  "status": "phase0_preregistered_ready_for_phase1_pilot",
+  "upstream_commits": {
+    "lucas-maes/le-wm": "8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
+    "stable-worldmodel": "0.1.1"
+  },
+  "official_hf_assets": {
+    "tworoom": {
+      "repo": "quentinll/lewm-tworooms",
+      "archive": "tworoom.tar.zst",
+      "compressed_gb": 3.43
+    },
+    "pusht": {
+      "repo": "quentinll/lewm-pusht",
+      "archive": "pusht_expert_train.h5.zst",
+      "compressed_gb": 13.14
+    },
+    "reacher": {
+      "repo": "quentinll/lewm-reacher",
+      "archive": "reacher.tar.zst",
+      "compressed_gb": 23.75
+    },
+    "cube": {
+      "repo": "quentinll/lewm-cube",
+      "archive": "cube_single_expert.tar.zst",
+      "compressed_gb": 46.18
+    }
+  },
+  "seeds": {
+    "episode_split_seed": 42,
+    "eval_sampling_seed": 42,
+    "bootstrap_seed": 2027,
+    "exp2_train_base_seed": 10000,
+    "exp2_test_base_seed": 90000
+  }
+}
