@@ -275,6 +275,39 @@ def ensure_hf_h5_dataset(env_key: str, scratch_dir: Path) -> Path:
     return h5_path
 
 
+def remap_vit_v4_to_v5_state_dict(
+    state_dict: dict[str, Any],
+    model_keys: set[str] | torch.nn.Module,
+) -> tuple[dict[str, Any], int]:
+    """Remap transformers v4 ViTModel state_dict keys (`encoder.encoder.layer.*`) to v5 (`encoder.layers.*`)."""
+    target_keys = set(model_keys.state_dict().keys()) if isinstance(model_keys, torch.nn.Module) else set(model_keys)
+    needs_v5 = any(k.startswith("encoder.layers.") for k in target_keys)
+    has_v4 = any(k.startswith("encoder.encoder.layer.") for k in state_dict)
+    if not (needs_v5 and has_v4):
+        return state_dict, 0
+
+    suffix_map = (
+        (".attention.attention.query.", ".attention.q_proj."),
+        (".attention.attention.key.", ".attention.k_proj."),
+        (".attention.attention.value.", ".attention.v_proj."),
+        (".attention.output.dense.", ".attention.o_proj."),
+        (".intermediate.dense.", ".mlp.fc1."),
+        (".output.dense.", ".mlp.fc2."),
+    )
+    remapped: dict[str, Any] = {}
+    n_remapped = 0
+    for k, v in state_dict.items():
+        if k.startswith("encoder.encoder.layer."):
+            nk = "encoder.layers." + k[len("encoder.encoder.layer.") :]
+            for old_s, new_s in suffix_map:
+                nk = nk.replace(old_s, new_s)
+            remapped[nk] = v
+            n_remapped += 1
+        else:
+            remapped[k] = v
+    return remapped, n_remapped
+
+
 def load_lewm_pretrained(repo_id: str, scratch_dir: Path) -> torch.nn.Module:
     """Download and instantiate a Hugging Face `quentinll/lewm-*` model robustly."""
     from hydra.utils import instantiate
@@ -309,7 +342,10 @@ def load_lewm_pretrained(repo_id: str, scratch_dir: Path) -> torch.nn.Module:
     print(f"[load_lewm_pretrained] Loading weights from {weights_path}...")
     ckpt = torch.load(weights_path, map_location="cpu", weights_only=False)
     state_dict = ckpt["state_dict"] if isinstance(ckpt, dict) and "state_dict" in ckpt else ckpt
-    model.load_state_dict(state_dict)
+    state_dict, n_remapped = remap_vit_v4_to_v5_state_dict(state_dict, model)
+    if n_remapped > 0:
+        print(f"[load_lewm_pretrained] Remapped {n_remapped} transformers v4->v5 ViT keys.")
+    model.load_state_dict(state_dict, strict=True)
     return model
 
 

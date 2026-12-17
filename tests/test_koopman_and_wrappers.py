@@ -29,7 +29,12 @@ except ImportError:
         def reset(self, *, seed=None, options=None):
             return None
 
-from src.data_utils import CachedEvalDataset, build_eval_callables, make_disjoint_episode_splits
+from src.data_utils import (
+    CachedEvalDataset,
+    build_eval_callables,
+    make_disjoint_episode_splits,
+    remap_vit_v4_to_v5_state_dict,
+)
 from src.diagnostics import (
     compute_effective_rank,
     compute_residual_delta_r2,
@@ -413,6 +418,48 @@ def test_mcnemar_bootstrap_splits_contact_and_plotting(tmp_path: Path):
     assert (tmp_path / "fig3.png").is_file()
 
 
+def test_remap_vit_v4_to_v5_state_dict():
+    v4_suffixes = [
+        "attention.attention.query",
+        "attention.attention.key",
+        "attention.attention.value",
+        "attention.output.dense",
+        "layernorm_before",
+        "layernorm_after",
+        "intermediate.dense",
+        "output.dense",
+    ]
+    v5_suffixes = [
+        "attention.q_proj",
+        "attention.k_proj",
+        "attention.v_proj",
+        "attention.o_proj",
+        "layernorm_before",
+        "layernorm_after",
+        "mlp.fc1",
+        "mlp.fc2",
+    ]
+    v4_sd = {
+        "encoder.embeddings.cls_token": torch.zeros(1),
+        "predictor.net.0.weight": torch.zeros(1),
+    }
+    v5_target_keys = {"encoder.embeddings.cls_token", "predictor.net.0.weight"}
+    for i in range(12):
+        for s4, s5 in zip(v4_suffixes, v5_suffixes):
+            for wb in ("weight", "bias"):
+                v4_sd[f"encoder.encoder.layer.{i}.{s4}.{wb}"] = torch.tensor(float(i))
+                v5_target_keys.add(f"encoder.layers.{i}.{s5}.{wb}")
+
+    remapped_sd, n_remapped = remap_vit_v4_to_v5_state_dict(v4_sd, v5_target_keys)
+    assert n_remapped == 192
+    assert set(remapped_sd.keys()) == v5_target_keys
+
+    # No-op when target keys are already v4
+    noop_sd, n_noop = remap_vit_v4_to_v5_state_dict(v4_sd, set(v4_sd.keys()))
+    assert n_noop == 0
+    assert set(noop_sd.keys()) == set(v4_sd.keys())
+
+
 if __name__ == "__main__":
     test_all_python_sources_parse_cleanly_and_notebook_has_no_base64()
     print("[PASS] test_all_python_sources_parse_cleanly_and_notebook_has_no_base64")
@@ -427,4 +474,6 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as td:
         test_mcnemar_bootstrap_splits_contact_and_plotting(Path(td))
     print("[PASS] test_mcnemar_bootstrap_splits_contact_and_plotting")
-    print("ALL 6 UNIT TEST SUITES PASSED!")
+    test_remap_vit_v4_to_v5_state_dict()
+    print("[PASS] test_remap_vit_v4_to_v5_state_dict")
+    print("ALL 7 UNIT TEST SUITES PASSED!")
