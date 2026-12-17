@@ -32,10 +32,14 @@ if str(ROOT) not in sys.path:
 import h5py
 import numpy as np
 import torch
+import torch.nn.functional as F
+from einops import rearrange
 
 from src.data_utils import (
     ENV_SPECS,
     CachedEvalDataset,
+    _resolve_distractor_array_from_h5,
+    _resolve_state_array_from_h5,
     build_cached_eval_pack_from_h5,
     ensure_hf_h5_dataset,
     extract_strided_trajectories_from_h5,
@@ -56,6 +60,7 @@ from src.diagnostics import (
     single_rate_bootstrap_ci,
 )
 from src.koopman import (
+    TrajectorySplit,
     select_best_bilinear_koopman,
     select_best_delay_koopman,
     select_best_ridge_dmdc,
@@ -104,7 +109,7 @@ def audit_lewm_precision(
     device: str,
     n_check: int = 5,
 ) -> dict[str, Any]:
-    """Compare fp32 (strict IEEE) vs tf32 vs bf16 encoding & 5-step LeWM rollout on 5 episodes."""
+    """Compare fp32 (strict IEEE) vs tf32 vs bf16 (AMP autocast) encoding & 5-step LeWM rollout."""
     n = min(n_check, len(eval_ds.pairs))
     frames = np.stack([eval_ds.pairs[i]["columns"]["pixels"][0] for i in range(n)], axis=0)
     rng = np.random.default_rng(1234)
@@ -114,57 +119,61 @@ def audit_lewm_precision(
         prev_matmul = torch.backends.cuda.matmul.allow_tf32
         prev_cudnn = torch.backends.cudnn.allow_tf32
         try:
+            use_autocast = False
             if mode == "fp32":
                 torch.backends.cuda.matmul.allow_tf32 = False
                 torch.backends.cudnn.allow_tf32 = False
-                model = lewm_fp32
-                dt = torch.float32
             elif mode == "tf32":
                 torch.backends.cuda.matmul.allow_tf32 = True
                 torch.backends.cudnn.allow_tf32 = True
-                model = lewm_fp32
-                dt = torch.float32
             elif mode == "bf16":
+                # Keep fp32 weights + AMP autocast because swm==0.1.1 Embedder crashes on pure-bf16 Conv1d
                 torch.backends.cuda.matmul.allow_tf32 = True
                 torch.backends.cudnn.allow_tf32 = True
-                model = copy.deepcopy(lewm_fp32).to(dtype=torch.bfloat16)
-                model.eval()
-                dt = torch.bfloat16
+                use_autocast = True
             else:
                 raise ValueError(mode)
 
-            x = normalize_uint8_nhwc_batch(frames, img_size=224, device=device, dtype=dt)
+            x = normalize_uint8_nhwc_batch(frames, img_size=224, device=device, dtype=torch.float32)
             x_seq = x[:, None, None, ...].expand(n, 32, 1, 3, 224, 224).contiguous()
-            acts = torch.from_numpy(cand_np).to(device=device, dtype=dt)
+            acts = torch.from_numpy(cand_np).to(device=device, dtype=torch.float32)
             info = {"pixels": x_seq}
-            info = model.rollout(info, acts)
+            if use_autocast:
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                    info = lewm_fp32.rollout(info, acts)
+            else:
+                info = lewm_fp32.rollout(info, acts)
             emb0 = info["predicted_emb"][:, 0, 0, :].float().cpu().numpy()
             embT = info["predicted_emb"][:, :, -1, :].float().cpu().numpy()
-            if mode == "bf16":
-                del model
             return emb0, embT
         finally:
             torch.backends.cuda.matmul.allow_tf32 = prev_matmul
             torch.backends.cudnn.allow_tf32 = prev_cudnn
 
     ref_e0, ref_eT = _run_mode("fp32")
-    report: dict[str, Any] = {}
+    report: dict[str, Any] = {"bf16_pure_weights_unsupported_in_swm_0_1_1": True}
     modes = ["tf32"]
     if device.startswith("cuda") and torch.cuda.is_bf16_supported():
         modes.append("bf16")
 
     for m in modes:
-        e0, eT = _run_mode(m)
-        diff_eT = np.max(np.abs(eT - ref_eT))
-        num = np.sum(eT * ref_eT, axis=-1)
-        den = np.maximum(np.linalg.norm(eT, axis=-1) * np.linalg.norm(ref_eT, axis=-1), 1e-12)
-        cos_eT = float(np.mean(num / den))
-        report[m] = {
-            "encode_max_abs_diff": float(np.max(np.abs(e0 - ref_e0))),
-            "rollout_max_abs_diff": float(diff_eT),
-            "rollout_mean_cosine_vs_fp32": cos_eT,
-            "rollout_cos_drift": float(1.0 - cos_eT),
-        }
+        try:
+            e0, eT = _run_mode(m)
+            diff_eT = np.max(np.abs(eT - ref_eT))
+            num = np.sum(eT * ref_eT, axis=-1)
+            den = np.maximum(np.linalg.norm(eT, axis=-1) * np.linalg.norm(ref_eT, axis=-1), 1e-12)
+            cos_eT = float(np.mean(num / den))
+            report[m] = {
+                "encode_max_abs_diff": float(np.max(np.abs(e0 - ref_e0))),
+                "rollout_max_abs_diff": float(diff_eT),
+                "rollout_mean_cosine_vs_fp32": cos_eT,
+                "rollout_cos_drift": float(1.0 - cos_eT),
+            }
+        except Exception as exc:
+            report[m] = {
+                "error": str(exc),
+                "rollout_cos_drift": float("inf"),
+            }
 
     # Lock precision: prefer tf32/fp32 if bf16 drifts > 1e-3 cosine distance
     bf16_drift = report.get("bf16", {}).get("rollout_cos_drift", 1.0)
@@ -173,6 +182,120 @@ def audit_lewm_precision(
     report["locked_precision"] = locked
     report["bf16_safe_under_1e3"] = bool(bf16_drift < 1e-3)
     return report
+
+
+@torch.inference_mode()
+def extract_dinov2_cls_and_spatial_from_h5(
+    h5_path: Path,
+    episode_ids: np.ndarray,
+    backbone: torch.nn.Module,
+    action_scaler: Any,
+    frameskip: int = 5,
+    spatial_grid: int = 4,
+    batch_size: int = 128,
+    device: str = "cpu",
+    max_episodes: int | None = None,
+) -> tuple[TrajectorySplit, TrajectorySplit]:
+    """Single-pass HDF5 + DINOv2 extraction emitting both raw CLS (384d) and Spatial (6528d) splits."""
+    sel_eps = np.asarray(episode_ids, dtype=np.int64)
+    if max_episodes is not None and sel_eps.size > max_episodes:
+        rng = np.random.default_rng(42)
+        sel_eps = np.sort(rng.choice(sel_eps, size=max_episodes, replace=False))
+
+    frame_buffer: list[np.ndarray] = []
+    ep_slices: list[tuple[int, int]] = []
+    pending_actions: list[np.ndarray] = []
+    pending_states: list[np.ndarray | None] = []
+    pending_dists: list[np.ndarray | None] = []
+    kept_ep_ids: list[int] = []
+    has_state = False
+    has_dist = False
+
+    with h5py.File(h5_path, "r") as f:
+        ep_len = f["ep_len"][:]
+        ep_offset = f["ep_offset"][:]
+        all_actions = f["action"][:]
+        pix_ds = f["pixels"]
+
+        for ep_id in sel_eps:
+            L = int(ep_len[ep_id])
+            K = (L - 1) // frameskip
+            if K < 1:
+                continue
+            off = int(ep_offset[ep_id])
+            end_frame_idx = off + K * frameskip + 1
+            frames = pix_ds[off:end_frame_idx:frameskip]
+            raw_act = np.nan_to_num(all_actions[off : off + K * frameskip], nan=0.0)
+            norm_act = action_scaler.transform(raw_act).reshape(K, -1).astype(np.float32)
+
+            st_arr = _resolve_state_array_from_h5(f, off, end_frame_idx, frameskip)
+            ds_arr = _resolve_distractor_array_from_h5(f, off, end_frame_idx, frameskip)
+            if st_arr is not None:
+                has_state = True
+            if ds_arr is not None:
+                has_dist = True
+
+            start_buf = sum(fr.shape[0] for fr in frame_buffer)
+            frame_buffer.append(frames)
+            ep_slices.append((start_buf, start_buf + frames.shape[0]))
+            pending_actions.append(norm_act)
+            pending_states.append(st_arr)
+            pending_dists.append(ds_arr)
+            kept_ep_ids.append(int(ep_id))
+
+    if not frame_buffer:
+        raise ValueError(f"No valid episodes extracted from {h5_path}")
+    all_frames = np.concatenate(frame_buffer, axis=0)
+    del frame_buffer
+
+    total_frames = all_frames.shape[0]
+    cls_chunks: list[np.ndarray] = []
+    sp_chunks: list[np.ndarray] = []
+    n_reg = int(getattr(backbone.config, "num_register_tokens", 0))
+    use_bf16 = device.startswith("cuda") and torch.cuda.is_bf16_supported()
+
+    for start in range(0, total_frames, batch_size):
+        end = min(start + batch_size, total_frames)
+        x = normalize_uint8_nhwc_batch(all_frames[start:end], img_size=224, device=device, dtype=torch.float32)
+        if use_bf16:
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                tokens = backbone(pixel_values=x).last_hidden_state
+        else:
+            tokens = backbone(pixel_values=x).last_hidden_state
+
+        tokens_f32 = tokens.float()
+        cls_tok = tokens_f32[:, 0, :]
+        patch_toks = tokens_f32[:, 1 + n_reg :, :]
+        side = int(round(patch_toks.size(1) ** 0.5))
+        grid = rearrange(patch_toks, "n (h w) d -> n d h w", h=side, w=side)
+        pooled = F.adaptive_avg_pool2d(grid, (spatial_grid, spatial_grid))
+        spatial_flat = rearrange(pooled, "n d gh gw -> n (gh gw d)")
+        sp_tok = torch.cat([cls_tok, spatial_flat], dim=-1)
+
+        cls_chunks.append(cls_tok.cpu().numpy().astype(np.float32))
+        sp_chunks.append(sp_tok.cpu().numpy().astype(np.float32))
+
+    all_cls = np.concatenate(cls_chunks, axis=0)
+    all_sp = np.concatenate(sp_chunks, axis=0)
+
+    def _pack(arr_all: np.ndarray) -> TrajectorySplit:
+        z_seqs, a_seqs, s_seqs, d_seqs = [], [], [], []
+        for idx, (s_i, e_i) in enumerate(ep_slices):
+            z_seqs.append(arr_all[s_i:e_i])
+            a_seqs.append(pending_actions[idx])
+            if has_state and pending_states[idx] is not None:
+                s_seqs.append(pending_states[idx])
+            if has_dist and pending_dists[idx] is not None:
+                d_seqs.append(pending_dists[idx])
+        return TrajectorySplit(
+            z_seqs=z_seqs,
+            a_seqs=a_seqs,
+            episode_ids=kept_ep_ids,
+            s_seqs=s_seqs if (has_state and len(s_seqs) == len(z_seqs)) else None,
+            d_seqs=d_seqs if (has_dist and len(d_seqs) == len(z_seqs)) else None,
+        )
+
+    return _pack(all_cls), _pack(all_sp)
 
 
 def prepare_env_caches(
@@ -284,30 +407,31 @@ def prepare_env_caches(
             )
             save_trajectory_split(va_split, lewm_va_p)
 
-        # Gate 1D: Frozen-DINOv2 both CLS-PCA192 and SpatialPatch-PCA192
+        # Gate 1D: Frozen-DINOv2 both CLS-PCA192 and SpatialPatch-PCA192 (fused single forward pass)
         if not (dino_cls_tr_p.is_file() and dino_sp_tr_p.is_file() and dino_meta_p.is_file()):
-            print(f"[cache] {env_key}: extracting Frozen-DINOv2 CLS & Spatial trajectories...")
+            print(f"[cache] {env_key}: extracting Frozen-DINOv2 CLS & Spatial trajectories (single pass)...")
             dino_cls = FrozenDINOv2Encoder.from_pretrained(mode="cls_pca192", device=device)
             dino_sp = FrozenDINOv2Encoder(backbone=dino_cls.backbone, mode="spatial_pca192").to(device)
 
-            raw_cls_tr = extract_strided_trajectories_from_h5(
+            raw_cls_tr, raw_sp_tr = extract_dinov2_cls_and_spatial_from_h5(
                 h5_path,
                 splits["train_episodes"],
-                encode_fn=dino_cls.extract_raw_features,
+                backbone=dino_cls.backbone,
                 action_scaler=scaler,
                 frameskip=spec.frameskip,
-                device=device,
                 batch_size=128,
+                device=device,
                 max_episodes=max_train_episodes,
             )
             cls_info = dino_cls.fit_pca_from_raw(np.concatenate(raw_cls_tr.z_seqs, axis=0))
+            sp_info = dino_sp.fit_pca_from_raw(np.concatenate(raw_sp_tr.z_seqs, axis=0))
 
-            def _proj_split(enc: FrozenDINOv2Encoder, raw_sp):
+            def _proj_split(enc: FrozenDINOv2Encoder, raw_sp: TrajectorySplit) -> TrajectorySplit:
                 mean_np = enc.pca_mean.cpu().numpy()
                 comp_np = enc.pca_components.cpu().numpy()
                 sc_np = float(enc.pca_scale.cpu().item())
                 proj_z = [(((z - mean_np) @ comp_np) * sc_np).astype(np.float32) for z in raw_sp.z_seqs]
-                return type(raw_sp)(
+                return TrajectorySplit(
                     z_seqs=proj_z,
                     a_seqs=raw_sp.a_seqs,
                     episode_ids=raw_sp.episode_ids,
@@ -316,44 +440,22 @@ def prepare_env_caches(
                 )
 
             save_trajectory_split(_proj_split(dino_cls, raw_cls_tr), dino_cls_tr_p)
-            raw_cls_va = extract_strided_trajectories_from_h5(
+            save_trajectory_split(_proj_split(dino_sp, raw_sp_tr), dino_sp_tr_p)
+            del raw_cls_tr, raw_sp_tr
+
+            raw_cls_va, raw_sp_va = extract_dinov2_cls_and_spatial_from_h5(
                 h5_path,
                 splits["val_episodes"],
-                encode_fn=dino_cls.extract_raw_features,
+                backbone=dino_cls.backbone,
                 action_scaler=scaler,
                 frameskip=spec.frameskip,
-                device=device,
                 batch_size=128,
+                device=device,
                 max_episodes=max_val_episodes,
             )
             save_trajectory_split(_proj_split(dino_cls, raw_cls_va), dino_cls_va_p)
-            del raw_cls_tr, raw_cls_va
-
-            raw_sp_tr = extract_strided_trajectories_from_h5(
-                h5_path,
-                splits["train_episodes"],
-                encode_fn=dino_sp.extract_raw_features,
-                action_scaler=scaler,
-                frameskip=spec.frameskip,
-                device=device,
-                batch_size=128,
-                max_episodes=max_train_episodes,
-            )
-            sp_info = dino_sp.fit_pca_from_raw(np.concatenate(raw_sp_tr.z_seqs, axis=0))
-            save_trajectory_split(_proj_split(dino_sp, raw_sp_tr), dino_sp_tr_p)
-
-            raw_sp_va = extract_strided_trajectories_from_h5(
-                h5_path,
-                splits["val_episodes"],
-                encode_fn=dino_sp.extract_raw_features,
-                action_scaler=scaler,
-                frameskip=spec.frameskip,
-                device=device,
-                batch_size=128,
-                max_episodes=max_val_episodes,
-            )
             save_trajectory_split(_proj_split(dino_sp, raw_sp_va), dino_sp_va_p)
-            del raw_sp_tr, raw_sp_va
+            del raw_cls_va, raw_sp_va
 
             torch.save(
                 {
@@ -426,10 +528,15 @@ def render_pilot_markdown(summary: dict[str, Any]) -> str:
         for m_k in ("tf32", "bf16"):
             if m_k in prec:
                 pr = prec[m_k]
-                lines.append(
-                    f"| `{env_d['display_name']}` | `{m_k}` | `{pr['encode_max_abs_diff']:.2e}` | "
-                    f"`{pr['rollout_max_abs_diff']:.2e}` | `{pr['rollout_cos_drift']:.2e}` |"
-                )
+                if "error" in pr:
+                    lines.append(
+                        f"| `{env_d['display_name']}` | `{m_k}` | error | error | `{pr['error']}` |"
+                    )
+                else:
+                    lines.append(
+                        f"| `{env_d['display_name']}` | `{m_k}` | `{pr['encode_max_abs_diff']:.2e}` | "
+                        f"`{pr['rollout_max_abs_diff']:.2e}` | `{pr['rollout_cos_drift']:.2e}` |"
+                    )
 
     lines.extend(
         [
