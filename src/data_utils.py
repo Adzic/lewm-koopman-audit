@@ -275,6 +275,44 @@ def ensure_hf_h5_dataset(env_key: str, scratch_dir: Path) -> Path:
     return h5_path
 
 
+def load_lewm_pretrained(repo_id: str, scratch_dir: Path) -> torch.nn.Module:
+    """Download and instantiate a Hugging Face `quentinll/lewm-*` model robustly."""
+    from hydra.utils import instantiate
+    from huggingface_hub import hf_hub_download
+
+    model_dir = Path(scratch_dir) / "hf_models" / repo_id.replace("/", "--")
+    model_dir.mkdir(parents=True, exist_ok=True)
+
+    print(f"[load_lewm_pretrained] Downloading config.json from {repo_id}...")
+    config_path = Path(
+        hf_hub_download(
+            repo_id=repo_id,
+            filename="config.json",
+            repo_type="model",
+            local_dir=str(model_dir),
+        )
+    )
+    print(f"[load_lewm_pretrained] Downloading weights.pt from {repo_id}...")
+    weights_path = Path(
+        hf_hub_download(
+            repo_id=repo_id,
+            filename="weights.pt",
+            repo_type="model",
+            local_dir=str(model_dir),
+        )
+    )
+
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    print(f"[load_lewm_pretrained] Instantiating target={config.get('_target_')}...")
+    model = instantiate(config)
+
+    print(f"[load_lewm_pretrained] Loading weights from {weights_path}...")
+    ckpt = torch.load(weights_path, map_location="cpu", weights_only=False)
+    state_dict = ckpt["state_dict"] if isinstance(ckpt, dict) and "state_dict" in ckpt else ckpt
+    model.load_state_dict(state_dict)
+    return model
+
+
 def make_disjoint_episode_splits(
     num_episodes: int,
     seed: int = 42,

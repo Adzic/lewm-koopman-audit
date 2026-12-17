@@ -37,6 +37,7 @@ import torch
 from src.data_utils import (
     ENV_SPECS,
     CachedEvalDataset,
+    load_lewm_pretrained,
     run_paired_mpc_evaluation,
 )
 from src.diagnostics import (
@@ -250,7 +251,7 @@ def main() -> None:
     for env_key in env_list:
         spec = ENV_SPECS[env_key]
         print(f"\n=== [Exp 1] Environment: {spec.display_name} ({spec.hf_repo}) ===")
-        lewm = swm.wm.utils.load_pretrained(spec.hf_repo).to(device).eval()
+        lewm = load_lewm_pretrained(spec.hf_repo, args.scratch_dir).to(device).eval()
         lewm.requires_grad_(False)
 
         caches = pilot_mod.prepare_env_caches(
@@ -426,4 +427,14 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import traceback
+
+    try:
+        main()
+    except Exception:
+        tb = traceback.format_exc()
+        err_path = Path(os.environ.get("ARTIFACT_DIR", "./artifacts")) / "results" / "last_error.txt"
+        err_path.parent.mkdir(parents=True, exist_ok=True)
+        err_path.write_text(tb, encoding="utf-8")
+        print(tb, file=sys.stderr, flush=True)
+        raise

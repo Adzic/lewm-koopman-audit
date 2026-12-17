@@ -40,6 +40,7 @@ from src.data_utils import (
     ensure_hf_h5_dataset,
     extract_strided_trajectories_from_h5,
     fit_action_scaler_from_h5,
+    load_lewm_pretrained,
     load_scaler_json,
     load_trajectory_split,
     make_disjoint_episode_splits,
@@ -517,7 +518,7 @@ def main() -> None:
     for env_key in pilot_envs:
         spec = ENV_SPECS[env_key]
         print(f"\n=== [Pilot Gate] Environment: {spec.display_name} ({spec.hf_repo}) ===")
-        lewm = swm.wm.utils.load_pretrained(spec.hf_repo).to(device).eval()
+        lewm = load_lewm_pretrained(spec.hf_repo, args.scratch_dir).to(device).eval()
         lewm.requires_grad_(False)
 
         caches = prepare_env_caches(
@@ -776,4 +777,14 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import traceback
+
+    try:
+        main()
+    except Exception:
+        tb = traceback.format_exc()
+        err_path = Path(os.environ.get("ARTIFACT_DIR", "./artifacts")) / "results" / "last_error.txt"
+        err_path.parent.mkdir(parents=True, exist_ok=True)
+        err_path.write_text(tb, encoding="utf-8")
+        print(tb, file=sys.stderr, flush=True)
+        raise
