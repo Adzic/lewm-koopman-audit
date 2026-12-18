@@ -46,13 +46,23 @@ from src.diagnostics import (
     single_rate_bootstrap_ci,
 )
 from src.distractors import DISTRACTOR_CELLS, DISTRACTOR_LABELS, make_distractor_pre_wrapper
-from src.koopman import select_best_bilinear_koopman
+from src.koopman import TrajectorySplit, select_best_bilinear_koopman
 from src.pixel_vae import build_matched_lewm_and_pixel_vae
 from src.wrappers import (
     FrozenDINOv2Encoder,
     KoopmanWorldModelWrapper,
     evaluate_world_model_open_loop,
 )
+
+
+def _import_collect_fn():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("exp2_collect", ROOT / "scripts" / "03_collect_and_train_exp2.py")
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(mod)
+    return mod.collect_distractor_h5
 
 
 def render_exp2_markdown(summary: dict[str, Any]) -> str:
@@ -110,6 +120,9 @@ def main() -> None:
     parser.add_argument("--env", type=str, default="tworoom", choices=["tworoom", "pusht"])
     parser.add_argument("--num-episodes", type=int, default=50)
     parser.add_argument("--eval-batch-size", type=int, default=10)
+    parser.add_argument("--train-episodes", type=int, default=400)
+    parser.add_argument("--test-episodes", type=int, default=60)
+    parser.add_argument("--steps-per-episode", type=int, default=100)
     args = parser.parse_args()
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -120,6 +133,7 @@ def main() -> None:
     results_dir.mkdir(parents=True, exist_ok=True)
     jsonl_log = results_dir / f"exp2_{args.env}_episodes.jsonl"
 
+    collect_distractor_h5 = _import_collect_fn()
     dino_backbone_holder = FrozenDINOv2Encoder.from_pretrained(mode="spatial_pca192", device=device)
 
     summary: dict[str, Any] = {
@@ -133,8 +147,24 @@ def main() -> None:
     for idx, cell in enumerate(DISTRACTOR_CELLS):
         print(f"\n=== [Exp 2 Eval] {spec.display_name} | Cell: {cell} ===")
         cell_ckpt = ckpt_root / cell
-        train_h5 = data_root / f"{cell}_train.h5"
-        test_h5 = data_root / f"{cell}_test.h5"
+        train_h5 = collect_distractor_h5(
+            env_key=args.env,
+            cell=cell,
+            out_h5=data_root / f"{cell}_train.h5",
+            num_episodes=args.train_episodes,
+            steps_per_episode=args.steps_per_episode,
+            base_episode_seed=10_000,
+            distractor_seed=20_000 + 1000 * idx,
+        )
+        test_h5 = collect_distractor_h5(
+            env_key=args.env,
+            cell=cell,
+            out_h5=data_root / f"{cell}_test.h5",
+            num_episodes=args.test_episodes,
+            steps_per_episode=args.steps_per_episode,
+            base_episode_seed=90_000,
+            distractor_seed=95_000 + 1000 * idx,
+        )
         scaler = load_scaler_json(cell_ckpt / "action_scaler.json")
         splits = json.loads((cell_ckpt / "train_val_splits.json").read_text(encoding="utf-8"))
         train_eps = np.asarray(splits["train_episodes"], dtype=np.int64)
@@ -187,11 +217,17 @@ def main() -> None:
             batch_size=128,
         )
         dino_enc.fit_pca_from_raw(np.concatenate(raw_dino_tr.z_seqs, axis=0))
-        del raw_dino_tr
-
-        dino_tr = extract_strided_trajectories_from_h5(
-            train_h5, train_eps, dino_enc.encode_pixels_flat, scaler, frameskip=spec.frameskip, device=device, batch_size=128
+        mean_np = dino_enc.pca_mean.cpu().numpy()
+        comp_np = dino_enc.pca_components.cpu().numpy()
+        sc_np = float(dino_enc.pca_scale.cpu().item())
+        dino_tr = TrajectorySplit(
+            z_seqs=[(((z - mean_np) @ comp_np) * sc_np).astype(np.float32) for z in raw_dino_tr.z_seqs],
+            a_seqs=raw_dino_tr.a_seqs,
+            episode_ids=raw_dino_tr.episode_ids,
+            s_seqs=raw_dino_tr.s_seqs,
+            d_seqs=raw_dino_tr.d_seqs,
         )
+        del raw_dino_tr
         dino_va = extract_strided_trajectories_from_h5(
             train_h5, val_eps, dino_enc.encode_pixels_flat, scaler, frameskip=spec.frameskip, device=device, batch_size=128
         )
@@ -297,4 +333,14 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    import traceback
+
+    try:
+        main()
+    except Exception:
+        tb = traceback.format_exc()
+        err_path = Path(os.environ.get("ARTIFACT_DIR", "./artifacts")) / "results" / "last_error.txt"
+        err_path.parent.mkdir(parents=True, exist_ok=True)
+        err_path.write_text(tb, encoding="utf-8")
+        print(tb, file=sys.stderr, flush=True)
+        raise

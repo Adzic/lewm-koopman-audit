@@ -1,0 +1,3053 @@
+{
+  "stage": "exp1_predictor_swap",
+  "num_episodes": 50,
+  "locked_precision": "tf32",
+  "vram_gb": 22.03,
+  "envs": {
+    "tworoom": {
+      "display_name": "TwoRoom",
+      "regime": "smooth",
+      "locked_history_len": 1,
+      "locked_dinov2_mode": "spatial_pca192",
+      "models": {
+        "LeWM-Official": {
+          "success_rate_pct": 72.0,
+          "ci95_pct": [
+            60.0,
+            84.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 20.0590031764008,
+          "step_ms_per_env": 20.0590031764008,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": null,
+          "spectral_radius": null,
+          "koopman_meta": null,
+          "delta_vs_official_pp": 0.0,
+          "delta_vs_official_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_official": 1.0,
+          "delta_vs_zerodyn_pp": 56.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            40.0,
+            70.0
+          ],
+          "mcnemar_p_vs_zerodyn": 5.774199962615967e-08
+        },
+        "LeWM + ZeroDyn": {
+          "success_rate_pct": 16.0,
+          "ci95_pct": [
+            6.0,
+            26.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 0.965052616399771,
+          "step_ms_per_env": 0.965052616399771,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": null,
+          "spectral_radius": null,
+          "koopman_meta": null,
+          "delta_vs_official_pp": -56.0,
+          "delta_vs_official_ci95_pp": [
+            -70.0,
+            -40.0
+          ],
+          "mcnemar_p_vs_official": 5.774199962615967e-08,
+          "delta_vs_zerodyn_pp": 0.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_zerodyn": 1.0
+        },
+        "LeWM + Ridge-DMDc": {
+          "success_rate_pct": 66.0,
+          "ci95_pct": [
+            52.0,
+            80.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.0015232757560906,
+          "step_ms_per_env": 1.0015232757560906,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 0.13881757599938283,
+          "spectral_radius": 0.9970973779637167,
+          "koopman_meta": {
+            "name": "Ridge-DMDc",
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.13881757599938283,
+            "spectral_radius": 0.9970973779637167,
+            "history_len": 1,
+            "num_parameters": 38976
+          },
+          "delta_vs_official_pp": -6.0,
+          "delta_vs_official_ci95_pp": [
+            -22.0,
+            10.0
+          ],
+          "mcnemar_p_vs_official": 0.6476058959960938,
+          "delta_vs_zerodyn_pp": 50.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            32.00000000000001,
+            66.0
+          ],
+          "mcnemar_p_vs_zerodyn": 4.172325134277344e-07
+        },
+        "LeWM + Bilinear-Koopman": {
+          "success_rate_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.2166988641001948,
+          "step_ms_per_env": 1.2166988641001948,
+          "cpu_rollout_replan_ms": 189.341045997935,
+          "fit_time_sec": 0.8369746239995948,
+          "spectral_radius": 0.9859803407019306,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.8369746239995948,
+            "spectral_radius": 0.9859803407019306,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          },
+          "delta_vs_official_pp": 28.0,
+          "delta_vs_official_ci95_pp": [
+            16.0,
+            40.0
+          ],
+          "mcnemar_p_vs_official": 0.0001220703125,
+          "delta_vs_zerodyn_pp": 84.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            74.0,
+            94.0
+          ],
+          "mcnemar_p_vs_zerodyn": 4.547473508864641e-13
+        },
+        "LeWM + DelayK-Koopman": {
+          "success_rate_pct": 96.0,
+          "ci95_pct": [
+            90.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.101184299488333,
+          "step_ms_per_env": 1.101184299488333,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 0.9267807239993999,
+          "spectral_radius": 1.0060705263799228,
+          "koopman_meta": {
+            "name": "DelayK-Koopman",
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.9267807239993999,
+            "spectral_radius": 1.0060705263799228,
+            "history_len": 3,
+            "num_parameters": 239424,
+            "bilinear_rank": 64
+          },
+          "delta_vs_official_pp": 24.0,
+          "delta_vs_official_ci95_pp": [
+            12.0,
+            37.99999999999999
+          ],
+          "mcnemar_p_vs_official": 0.0018310546875,
+          "delta_vs_zerodyn_pp": 80.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            68.0,
+            90.0
+          ],
+          "mcnemar_p_vs_zerodyn": 1.8189894035458565e-12
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "success_rate_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.058307486960074,
+          "step_ms_per_env": 1.058307486960074,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 1.4067171149999922,
+          "spectral_radius": 0.9878434657920709,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 0.0001,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.4067171149999922,
+            "spectral_radius": 0.9878434657920709,
+            "history_len": 1,
+            "num_parameters": 161856,
+            "pca_rank": 64
+          },
+          "delta_vs_official_pp": 28.0,
+          "delta_vs_official_ci95_pp": [
+            16.0,
+            40.0
+          ],
+          "mcnemar_p_vs_official": 0.0001220703125,
+          "delta_vs_zerodyn_pp": 84.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            74.0,
+            94.0
+          ],
+          "mcnemar_p_vs_zerodyn": 4.547473508864641e-13
+        }
+      },
+      "open_loop": {
+        "LeWM-Official": {
+          "true_initial_d_eff": 43.695675017926234,
+          "horizons": {
+            "1": {
+              "mse": 0.06626624866789195,
+              "cosine": 0.9717997010337341,
+              "residual_delta_r2": 0.9266160298332689,
+              "pred_d_eff": 44.81319534997476,
+              "true_d_eff": 44.82341728468942
+            },
+            "5": {
+              "mse": 0.1381676192559351,
+              "cosine": 0.9330313206839949,
+              "residual_delta_r2": 0.923709251121538,
+              "pred_d_eff": 60.513356143571066,
+              "true_d_eff": 59.903784255246784
+            },
+            "10": {
+              "mse": 0.28372978523233733,
+              "cosine": 0.8456045700680497,
+              "residual_delta_r2": 0.8567136527871362,
+              "pred_d_eff": 56.94402609131214,
+              "true_d_eff": 57.52519142684344
+            },
+            "20": {
+              "mse": 0.5409556041893174,
+              "cosine": 0.7095553250796197,
+              "residual_delta_r2": 0.7339014763245284,
+              "pred_d_eff": 60.64100996985668,
+              "true_d_eff": 61.73708048286081
+            }
+          }
+        },
+        "LeWM + ZeroDyn": {
+          "true_initial_d_eff": 43.695675017926234,
+          "horizons": {
+            "1": {
+              "mse": 0.9175498297634636,
+              "cosine": 0.5942517201623201,
+              "residual_delta_r2": -0.016104739402223345,
+              "pred_d_eff": 43.695675017926234,
+              "true_d_eff": 44.82341728468942
+            },
+            "5": {
+              "mse": 1.8432175183793436,
+              "cosine": 0.15129235175444303,
+              "residual_delta_r2": -0.017752535509654166,
+              "pred_d_eff": 43.695675017926234,
+              "true_d_eff": 59.903784255246784
+            },
+            "10": {
+              "mse": 2.0217577276698706,
+              "cosine": 0.02456079171837876,
+              "residual_delta_r2": -0.02100764468551497,
+              "pred_d_eff": 43.695675017926234,
+              "true_d_eff": 57.52519142684344
+            },
+            "20": {
+              "mse": 2.0694502053129638,
+              "cosine": 0.02182560345902798,
+              "residual_delta_r2": -0.017971974389531242,
+              "pred_d_eff": 43.695675017926234,
+              "true_d_eff": 61.73708048286081
+            }
+          }
+        },
+        "LeWM + Ridge-DMDc": {
+          "true_initial_d_eff": 43.695675017926234,
+          "horizons": {
+            "1": {
+              "mse": 0.5666034865388839,
+              "cosine": 0.6764557171737143,
+              "residual_delta_r2": 0.3725370880594009,
+              "pred_d_eff": 35.86610919463422,
+              "true_d_eff": 44.82341728468942
+            },
+            "5": {
+              "mse": 0.970967152149357,
+              "cosine": 0.29032365071896493,
+              "residual_delta_r2": 0.46386996046702145,
+              "pred_d_eff": 20.92140805405854,
+              "true_d_eff": 59.903784255246784
+            },
+            "10": {
+              "mse": 0.9334837689799343,
+              "cosine": 0.17981512135145025,
+              "residual_delta_r2": 0.5285814658827463,
+              "pred_d_eff": 16.548264875022337,
+              "true_d_eff": 57.52519142684344
+            },
+            "20": {
+              "mse": 0.9808943991702902,
+              "cosine": 0.16946799589890651,
+              "residual_delta_r2": 0.5174935808421608,
+              "pred_d_eff": 10.765178020395075,
+              "true_d_eff": 61.73708048286081
+            }
+          }
+        },
+        "LeWM + Bilinear-Koopman": {
+          "true_initial_d_eff": 43.695675017926234,
+          "horizons": {
+            "1": {
+              "mse": 0.42732757463178955,
+              "cosine": 0.7779867648635012,
+              "residual_delta_r2": 0.526772759608539,
+              "pred_d_eff": 44.87632645381155,
+              "true_d_eff": 44.82341728468942
+            },
+            "5": {
+              "mse": 0.796223680854833,
+              "cosine": 0.4724731445505314,
+              "residual_delta_r2": 0.5603564625756449,
+              "pred_d_eff": 41.32354120488211,
+              "true_d_eff": 59.903784255246784
+            },
+            "10": {
+              "mse": 0.8879429736248716,
+              "cosine": 0.275029220692432,
+              "residual_delta_r2": 0.5515800178685806,
+              "pred_d_eff": 40.55197875015529,
+              "true_d_eff": 57.52519142684344
+            },
+            "20": {
+              "mse": 0.9614819525988556,
+              "cosine": 0.2278330078849311,
+              "residual_delta_r2": 0.5270426516597725,
+              "pred_d_eff": 39.63745612554558,
+              "true_d_eff": 61.73708048286081
+            }
+          }
+        },
+        "LeWM + DelayK-Koopman": {
+          "true_initial_d_eff": 43.695675017926234,
+          "horizons": {
+            "1": {
+              "mse": 0.4919130606367939,
+              "cosine": 0.7386548475873327,
+              "residual_delta_r2": 0.45525008443873527,
+              "pred_d_eff": 43.054756068829974,
+              "true_d_eff": 44.82341728468942
+            },
+            "5": {
+              "mse": 0.8511837339393565,
+              "cosine": 0.42026595181201915,
+              "residual_delta_r2": 0.5300096734307042,
+              "pred_d_eff": 41.22062640137938,
+              "true_d_eff": 59.903784255246784
+            },
+            "10": {
+              "mse": 0.9329383132688647,
+              "cosine": 0.23308301810633061,
+              "residual_delta_r2": 0.5288569264105918,
+              "pred_d_eff": 39.80606524601758,
+              "true_d_eff": 57.52519142684344
+            },
+            "20": {
+              "mse": 0.9676323019792401,
+              "cosine": 0.21072458408641676,
+              "residual_delta_r2": 0.5240172668083458,
+              "pred_d_eff": 37.129470701720045,
+              "true_d_eff": 61.73708048286081
+            }
+          }
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "true_initial_d_eff": 31.829596587170833,
+          "horizons": {
+            "1": {
+              "mse": 0.06618760983007323,
+              "cosine": 0.970004707540382,
+              "residual_delta_r2": 0.7282390713309614,
+              "pred_d_eff": 24.699069642055097,
+              "true_d_eff": 31.598552494515605
+            },
+            "5": {
+              "mse": 0.15398556499239852,
+              "cosine": 0.9240585507901784,
+              "residual_delta_r2": 0.8355770641675879,
+              "pred_d_eff": 18.058386622842637,
+              "true_d_eff": 33.83874243115726
+            },
+            "10": {
+              "mse": 0.3065268670099526,
+              "cosine": 0.8130248649736025,
+              "residual_delta_r2": 0.7932925871853108,
+              "pred_d_eff": 14.95290200960954,
+              "true_d_eff": 31.57542523950612
+            },
+            "20": {
+              "mse": 0.5459072805075503,
+              "cosine": 0.6895458329917018,
+              "residual_delta_r2": 0.7828373462856556,
+              "pred_d_eff": 16.567932947452476,
+              "true_d_eff": 33.44938636014292
+            }
+          }
+        }
+      }
+    },
+    "reacher": {
+      "display_name": "Reacher",
+      "regime": "smooth",
+      "locked_history_len": 1,
+      "locked_dinov2_mode": "spatial_pca192",
+      "models": {
+        "LeWM-Official": {
+          "success_rate_pct": 56.00000000000001,
+          "ci95_pct": [
+            42.0,
+            70.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 25.13563169239278,
+          "step_ms_per_env": 25.13563169239278,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": null,
+          "spectral_radius": null,
+          "koopman_meta": null,
+          "delta_vs_official_pp": 0.0,
+          "delta_vs_official_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_official": 1.0,
+          "delta_vs_zerodyn_pp": 36.00000000000001,
+          "delta_vs_zerodyn_ci95_pp": [
+            18.0,
+            54.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.0005335211753845215
+        },
+        "LeWM + ZeroDyn": {
+          "success_rate_pct": 20.0,
+          "ci95_pct": [
+            10.0,
+            32.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 1.224627147202409,
+          "step_ms_per_env": 1.224627147202409,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": null,
+          "spectral_radius": null,
+          "koopman_meta": null,
+          "delta_vs_official_pp": -36.00000000000001,
+          "delta_vs_official_ci95_pp": [
+            -54.0,
+            -18.0
+          ],
+          "mcnemar_p_vs_official": 0.0005335211753845215,
+          "delta_vs_zerodyn_pp": 0.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_zerodyn": 1.0
+        },
+        "LeWM + Ridge-DMDc": {
+          "success_rate_pct": 10.0,
+          "ci95_pct": [
+            2.0,
+            18.0
+          ],
+          "episode_successes": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false
+          ],
+          "replan_ms_per_env": 1.313051690798602,
+          "step_ms_per_env": 1.313051690798602,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 0.18620886800090375,
+          "spectral_radius": 0.9877026634294295,
+          "koopman_meta": {
+            "name": "Ridge-DMDc",
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.18620886800090375,
+            "spectral_radius": 0.9877026634294295,
+            "history_len": 1,
+            "num_parameters": 38976
+          },
+          "delta_vs_official_pp": -46.00000000000001,
+          "delta_vs_official_ci95_pp": [
+            -62.0,
+            -30.0
+          ],
+          "mcnemar_p_vs_official": 5.647540092468262e-06,
+          "delta_vs_zerodyn_pp": -10.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            -22.0,
+            0.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.1796875
+        },
+        "LeWM + Bilinear-Koopman": {
+          "success_rate_pct": 34.0,
+          "ci95_pct": [
+            20.0,
+            48.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false
+          ],
+          "replan_ms_per_env": 1.4119985555953463,
+          "step_ms_per_env": 1.4119985555953463,
+          "cpu_rollout_replan_ms": 215.284811994934,
+          "fit_time_sec": 1.4874738329999673,
+          "spectral_radius": 0.9870884480220304,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 10.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.4874738329999673,
+            "spectral_radius": 0.9870884480220304,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          },
+          "delta_vs_official_pp": -22.000000000000007,
+          "delta_vs_official_ci95_pp": [
+            -44.0,
+            -2.0
+          ],
+          "mcnemar_p_vs_official": 0.07075554598122835,
+          "delta_vs_zerodyn_pp": 14.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            -2.0,
+            28.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.11846923828124999
+        },
+        "LeWM + DelayK-Koopman": {
+          "success_rate_pct": 42.0,
+          "ci95_pct": [
+            28.000000000000004,
+            56.00000000000001
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false
+          ],
+          "replan_ms_per_env": 1.3364656083962472,
+          "step_ms_per_env": 1.3364656083962472,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 1.5650198149996868,
+          "spectral_radius": 0.9881405008005973,
+          "koopman_meta": {
+            "name": "DelayK-Koopman",
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.5650198149996868,
+            "spectral_radius": 0.9881405008005973,
+            "history_len": 3,
+            "num_parameters": 239424,
+            "bilinear_rank": 64
+          },
+          "delta_vs_official_pp": -14.000000000000007,
+          "delta_vs_official_ci95_pp": [
+            -34.0,
+            5.999999999999993
+          ],
+          "mcnemar_p_vs_official": 0.24778856337070465,
+          "delta_vs_zerodyn_pp": 22.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            6.0,
+            38.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.02660369873046875
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "success_rate_pct": 34.0,
+          "ci95_pct": [
+            21.950000000000003,
+            46.049999999999955
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.4309801952047565,
+          "step_ms_per_env": 1.4309801952047565,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 1.7078018590000283,
+          "spectral_radius": 0.980694614368974,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 100.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.7078018590000283,
+            "spectral_radius": 0.980694614368974,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          },
+          "delta_vs_official_pp": -22.000000000000007,
+          "delta_vs_official_ci95_pp": [
+            -40.0,
+            -4.0
+          ],
+          "mcnemar_p_vs_official": 0.03468966484069824,
+          "delta_vs_zerodyn_pp": 14.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            -4.0,
+            32.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.18924713134765625
+        }
+      },
+      "open_loop": {
+        "LeWM-Official": {
+          "true_initial_d_eff": 93.59617086501171,
+          "horizons": {
+            "1": {
+              "mse": 0.006645243778593567,
+              "cosine": 0.996827053422148,
+              "residual_delta_r2": 0.9870264341839733,
+              "pred_d_eff": 92.866019635062,
+              "true_d_eff": 93.62063629578678
+            },
+            "5": {
+              "mse": 0.018081343468202143,
+              "cosine": 0.9911764974869111,
+              "residual_delta_r2": 0.9874006268441449,
+              "pred_d_eff": 92.91484454774923,
+              "true_d_eff": 93.66086616275139
+            },
+            "10": {
+              "mse": 0.03101146167774603,
+              "cosine": 0.9846186614438938,
+              "residual_delta_r2": 0.9816828710422559,
+              "pred_d_eff": 92.48216476277452,
+              "true_d_eff": 93.19915595776727
+            },
+            "20": {
+              "mse": 0.06419200548847705,
+              "cosine": 0.9677040575764768,
+              "residual_delta_r2": 0.965229945948916,
+              "pred_d_eff": 92.07234025601092,
+              "true_d_eff": 92.8573919882057
+            }
+          }
+        },
+        "LeWM + ZeroDyn": {
+          "true_initial_d_eff": 93.59617086501171,
+          "horizons": {
+            "1": {
+              "mse": 0.5122801235330331,
+              "cosine": 0.7422459734850344,
+              "residual_delta_r2": -0.00012883203882907424,
+              "pred_d_eff": 93.59617086501171,
+              "true_d_eff": 93.62063629578678
+            },
+            "5": {
+              "mse": 1.4357076072861432,
+              "cosine": 0.27906029091515494,
+              "residual_delta_r2": -0.00042432791066926434,
+              "pred_d_eff": 93.59617086501171,
+              "true_d_eff": 93.66086616275139
+            },
+            "10": {
+              "mse": 1.6949643759451396,
+              "cosine": 0.14891188453107285,
+              "residual_delta_r2": -0.0011421382065559538,
+              "pred_d_eff": 93.59617086501171,
+              "true_d_eff": 93.19915595776727
+            },
+            "20": {
+              "mse": 1.8506234591774653,
+              "cosine": 0.07161812255605478,
+              "residual_delta_r2": -0.002403293278555596,
+              "pred_d_eff": 93.59617086501171,
+              "true_d_eff": 92.8573919882057
+            }
+          }
+        },
+        "LeWM + Ridge-DMDc": {
+          "true_initial_d_eff": 93.59617086501171,
+          "horizons": {
+            "1": {
+              "mse": 0.42026473897595346,
+              "cosine": 0.7600752063103855,
+              "residual_delta_r2": 0.17951358401275053,
+              "pred_d_eff": 89.04013292656543,
+              "true_d_eff": 93.62063629578678
+            },
+            "5": {
+              "mse": 0.8523081015252565,
+              "cosine": 0.38459403761255756,
+              "residual_delta_r2": 0.40609790230687126,
+              "pred_d_eff": 61.38060094376927,
+              "true_d_eff": 93.66086616275139
+            },
+            "10": {
+              "mse": 0.9255184302097161,
+              "cosine": 0.2698751428267858,
+              "residual_delta_r2": 0.4533362982021042,
+              "pred_d_eff": 42.25144232195879,
+              "true_d_eff": 93.19915595776727
+            },
+            "20": {
+              "mse": 0.9682665281590576,
+              "cosine": 0.17695932267599687,
+              "residual_delta_r2": 0.4755315827297325,
+              "pred_d_eff": 27.26443618341042,
+              "true_d_eff": 92.8573919882057
+            }
+          }
+        },
+        "LeWM + Bilinear-Koopman": {
+          "true_initial_d_eff": 93.59617086501171,
+          "horizons": {
+            "1": {
+              "mse": 0.18597080528213375,
+              "cosine": 0.917507213787094,
+              "residual_delta_r2": 0.6369276188242592,
+              "pred_d_eff": 89.79137023268068,
+              "true_d_eff": 93.62063629578678
+            },
+            "5": {
+              "mse": 0.5778857892482029,
+              "cosine": 0.6752057289988231,
+              "residual_delta_r2": 0.5973198168040801,
+              "pred_d_eff": 76.86731133485868,
+              "true_d_eff": 93.66086616275139
+            },
+            "10": {
+              "mse": 0.7111446913801073,
+              "cosine": 0.555433285961251,
+              "residual_delta_r2": 0.5799575926157603,
+              "pred_d_eff": 67.31558413969461,
+              "true_d_eff": 93.19915595776727
+            },
+            "20": {
+              "mse": 0.8123335055717043,
+              "cosine": 0.43760894912715953,
+              "residual_delta_r2": 0.5599938079313495,
+              "pred_d_eff": 57.82649409689593,
+              "true_d_eff": 92.8573919882057
+            }
+          }
+        },
+        "LeWM + DelayK-Koopman": {
+          "true_initial_d_eff": 93.59617086501171,
+          "horizons": {
+            "1": {
+              "mse": 0.2289694045421519,
+              "cosine": 0.8922380264663929,
+              "residual_delta_r2": 0.5529810886316728,
+              "pred_d_eff": 89.11089856607288,
+              "true_d_eff": 93.62063629578678
+            },
+            "5": {
+              "mse": 0.5845195271037618,
+              "cosine": 0.6717927523547649,
+              "residual_delta_r2": 0.5926973207596189,
+              "pred_d_eff": 74.13012774962306,
+              "true_d_eff": 93.66086616275139
+            },
+            "10": {
+              "mse": 0.7033979053049952,
+              "cosine": 0.5653037286798028,
+              "residual_delta_r2": 0.5845332840494766,
+              "pred_d_eff": 67.00370024521126,
+              "true_d_eff": 93.19915595776727
+            },
+            "20": {
+              "mse": 0.8026641461419549,
+              "cosine": 0.4531717180971092,
+              "residual_delta_r2": 0.5652312848952386,
+              "pred_d_eff": 59.20049733899799,
+              "true_d_eff": 92.8573919882057
+            }
+          }
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "true_initial_d_eff": 108.94665271881597,
+          "horizons": {
+            "1": {
+              "mse": 0.2039295383685619,
+              "cosine": 0.8955662472685513,
+              "residual_delta_r2": 0.4686007183631782,
+              "pred_d_eff": 72.66727234025329,
+              "true_d_eff": 109.01871794442276
+            },
+            "5": {
+              "mse": 0.37765835234968154,
+              "cosine": 0.7967566277699648,
+              "residual_delta_r2": 0.5744825201927438,
+              "pred_d_eff": 39.94781404016317,
+              "true_d_eff": 108.63825677999614
+            },
+            "10": {
+              "mse": 0.482780054812778,
+              "cosine": 0.727043751658466,
+              "residual_delta_r2": 0.577764492972451,
+              "pred_d_eff": 30.491496028622734,
+              "true_d_eff": 108.2991394598573
+            },
+            "20": {
+              "mse": 0.6300018864618125,
+              "cosine": 0.6219049154797011,
+              "residual_delta_r2": 0.578131503645915,
+              "pred_d_eff": 23.055557908927188,
+              "true_d_eff": 108.1886027483353
+            }
+          }
+        }
+      }
+    },
+    "pusht": {
+      "display_name": "PushT",
+      "regime": "contact",
+      "locked_history_len": 3,
+      "locked_dinov2_mode": "spatial_pca192",
+      "models": {
+        "LeWM-Official": {
+          "success_rate_pct": 94.0,
+          "ci95_pct": [
+            86.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 18.867661278162714,
+          "step_ms_per_env": 18.867661278162714,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": null,
+          "spectral_radius": null,
+          "koopman_meta": null,
+          "delta_vs_official_pp": 0.0,
+          "delta_vs_official_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_official": 1.0,
+          "delta_vs_zerodyn_pp": 92.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            84.0,
+            98.0
+          ],
+          "mcnemar_p_vs_zerodyn": 2.842170943040401e-14
+        },
+        "LeWM + ZeroDyn": {
+          "success_rate_pct": 2.0,
+          "ci95_pct": [
+            0.0,
+            6.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 1.0476669547999335,
+          "step_ms_per_env": 1.0476669547999335,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": null,
+          "spectral_radius": null,
+          "koopman_meta": null,
+          "delta_vs_official_pp": -92.0,
+          "delta_vs_official_ci95_pp": [
+            -98.0,
+            -84.0
+          ],
+          "mcnemar_p_vs_official": 2.842170943040401e-14,
+          "delta_vs_zerodyn_pp": 0.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_zerodyn": 1.0
+        },
+        "LeWM + Ridge-DMDc": {
+          "success_rate_pct": 18.0,
+          "ci95_pct": [
+            8.0,
+            30.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.0950195983925368,
+          "step_ms_per_env": 1.0950195983925368,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 0.11649481299900799,
+          "spectral_radius": 1.0033615328490197,
+          "koopman_meta": {
+            "name": "Ridge-DMDc",
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.11649481299900799,
+            "spectral_radius": 1.0033615328490197,
+            "history_len": 1,
+            "num_parameters": 38976
+          },
+          "delta_vs_official_pp": -76.0,
+          "delta_vs_official_ci95_pp": [
+            -88.0,
+            -64.0
+          ],
+          "mcnemar_p_vs_official": 7.275957614183426e-12,
+          "delta_vs_zerodyn_pp": 16.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            6.0,
+            26.049999999999958
+          ],
+          "mcnemar_p_vs_zerodyn": 0.0078125
+        },
+        "LeWM + Bilinear-Koopman": {
+          "success_rate_pct": 62.0,
+          "ci95_pct": [
+            48.0,
+            74.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.1547805320656095,
+          "step_ms_per_env": 1.1547805320656095,
+          "cpu_rollout_replan_ms": 131.6898780023621,
+          "fit_time_sec": 1.0166348919992743,
+          "spectral_radius": 1.0142228427490134,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 1000.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.0166348919992743,
+            "spectral_radius": 1.0142228427490134,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          },
+          "delta_vs_official_pp": -32.0,
+          "delta_vs_official_ci95_pp": [
+            -46.0,
+            -19.950000000000045
+          ],
+          "mcnemar_p_vs_official": 0.00014495849609375,
+          "delta_vs_zerodyn_pp": 60.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            46.0,
+            72.0
+          ],
+          "mcnemar_p_vs_zerodyn": 1.862645149230957e-09
+        },
+        "LeWM + DelayK-Koopman": {
+          "success_rate_pct": 28.000000000000004,
+          "ci95_pct": [
+            16.0,
+            40.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.1717636912027956,
+          "step_ms_per_env": 1.1717636912027956,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 1.111446065000564,
+          "spectral_radius": 1.0094739186317514,
+          "koopman_meta": {
+            "name": "DelayK-Koopman",
+            "reg_lambda": 10.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.111446065000564,
+            "spectral_radius": 1.0094739186317514,
+            "history_len": 3,
+            "num_parameters": 239424,
+            "bilinear_rank": 64
+          },
+          "delta_vs_official_pp": -66.0,
+          "delta_vs_official_ci95_pp": [
+            -80.0,
+            -52.0
+          ],
+          "mcnemar_p_vs_official": 2.0954757928848267e-09,
+          "delta_vs_zerodyn_pp": 26.000000000000004,
+          "delta_vs_zerodyn_ci95_pp": [
+            14.000000000000002,
+            38.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.000244140625
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "success_rate_pct": 22.0,
+          "ci95_pct": [
+            12.0,
+            34.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "replan_ms_per_env": 1.2264275740009907,
+          "step_ms_per_env": 1.2264275740009907,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 1.0404812319993653,
+          "spectral_radius": 0.9801149690493967,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 1.0404812319993653,
+            "spectral_radius": 0.9801149690493967,
+            "history_len": 1,
+            "num_parameters": 407616,
+            "pca_rank": 192
+          },
+          "delta_vs_official_pp": -72.0,
+          "delta_vs_official_ci95_pp": [
+            -84.0,
+            -58.0
+          ],
+          "mcnemar_p_vs_official": 2.837623469531536e-10,
+          "delta_vs_zerodyn_pp": 20.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            8.0,
+            32.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.00634765625
+        },
+        "LeWM + ResidualMLP-2L": {
+          "success_rate_pct": 62.0,
+          "ci95_pct": [
+            48.0,
+            76.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.1802892027975758,
+          "step_ms_per_env": 1.1802892027975758,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 3.4132133910006814,
+          "spectral_radius": NaN,
+          "koopman_meta": {
+            "name": "ResidualMLP-2L",
+            "reg_lambda": 0.0001,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 3.4132133910006814,
+            "spectral_radius": NaN,
+            "history_len": 1,
+            "num_parameters": 0
+          },
+          "delta_vs_official_pp": -32.0,
+          "delta_vs_official_ci95_pp": [
+            -46.0,
+            -18.0
+          ],
+          "mcnemar_p_vs_official": 0.00014495849609375,
+          "delta_vs_zerodyn_pp": 60.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            46.0,
+            74.0
+          ],
+          "mcnemar_p_vs_zerodyn": 1.862645149230957e-09
+        }
+      },
+      "open_loop": {
+        "LeWM-Official": {
+          "true_initial_d_eff": 85.42473141568532,
+          "horizons": {
+            "1": {
+              "mse": 0.006133230246827715,
+              "cosine": 0.9968460382109298,
+              "residual_delta_r2": 0.9519335047435755,
+              "pred_d_eff": 86.87177738429948,
+              "true_d_eff": 87.7040066992122
+            },
+            "5": {
+              "mse": 0.05687655744303911,
+              "cosine": 0.9694101776829971,
+              "residual_delta_r2": 0.9555148340476015,
+              "pred_d_eff": 94.52716383440983,
+              "true_d_eff": 94.75011912988306
+            },
+            "10": {
+              "mse": 0.2126958808860393,
+              "cosine": 0.888348833864945,
+              "residual_delta_r2": 0.88702152037965,
+              "pred_d_eff": 97.93758198567288,
+              "true_d_eff": 96.88176482892791
+            },
+            "20": {
+              "mse": 0.6093762925556144,
+              "cosine": 0.6850598398734719,
+              "residual_delta_r2": 0.6799062286770476,
+              "pred_d_eff": 89.434019989873,
+              "true_d_eff": 86.12959768828182
+            }
+          }
+        },
+        "LeWM + ZeroDyn": {
+          "true_initial_d_eff": 85.42473141568532,
+          "horizons": {
+            "1": {
+              "mse": 0.12839540614316813,
+              "cosine": 0.93472502778065,
+              "residual_delta_r2": -0.006242539731714514,
+              "pred_d_eff": 85.42473141568532,
+              "true_d_eff": 87.7040066992122
+            },
+            "5": {
+              "mse": 1.2968291091297317,
+              "cosine": 0.3584164896554304,
+              "residual_delta_r2": -0.01429588436874707,
+              "pred_d_eff": 85.42473141568532,
+              "true_d_eff": 94.75011912988306
+            },
+            "10": {
+              "mse": 1.9194620396225135,
+              "cosine": 0.06332973953260992,
+              "residual_delta_r2": -0.01956794848189025,
+              "pred_d_eff": 85.42473141568532,
+              "true_d_eff": 96.88176482892791
+            },
+            "20": {
+              "mse": 1.9349457295226014,
+              "cosine": 0.043242236205966386,
+              "residual_delta_r2": -0.016390173747372838,
+              "pred_d_eff": 85.42473141568532,
+              "true_d_eff": 86.12959768828182
+            }
+          }
+        },
+        "LeWM + Ridge-DMDc": {
+          "true_initial_d_eff": 85.42473141568532,
+          "horizons": {
+            "1": {
+              "mse": 0.09893941638279409,
+              "cosine": 0.9482451337360909,
+              "residual_delta_r2": 0.22460582811206975,
+              "pred_d_eff": 84.82715705828116,
+              "true_d_eff": 87.7040066992122
+            },
+            "5": {
+              "mse": 0.6861338160644651,
+              "cosine": 0.5718621850660883,
+              "residual_delta_r2": 0.4633504901602349,
+              "pred_d_eff": 83.2000064248091,
+              "true_d_eff": 94.75011912988306
+            },
+            "10": {
+              "mse": 0.9939414325163173,
+              "cosine": 0.2800565046092753,
+              "residual_delta_r2": 0.47204435079054285,
+              "pred_d_eff": 76.95651661122602,
+              "true_d_eff": 96.88176482892791
+            },
+            "20": {
+              "mse": 1.009354608294276,
+              "cosine": 0.1642871882939104,
+              "residual_delta_r2": 0.4698052301704375,
+              "pred_d_eff": 55.63039818287956,
+              "true_d_eff": 86.12959768828182
+            }
+          }
+        },
+        "LeWM + Bilinear-Koopman": {
+          "true_initial_d_eff": 85.42473141568532,
+          "horizons": {
+            "1": {
+              "mse": 0.05863034723559818,
+              "cosine": 0.9692664973032564,
+              "residual_delta_r2": 0.5405104335125794,
+              "pred_d_eff": 88.19114641166041,
+              "true_d_eff": 87.7040066992122
+            },
+            "5": {
+              "mse": 0.546407515803186,
+              "cosine": 0.6824435670334101,
+              "residual_delta_r2": 0.5726353684031318,
+              "pred_d_eff": 96.18855700865477,
+              "true_d_eff": 94.75011912988306
+            },
+            "10": {
+              "mse": 1.1483135033510736,
+              "cosine": 0.35330377852669587,
+              "residual_delta_r2": 0.3900459510749399,
+              "pred_d_eff": 95.9647983440781,
+              "true_d_eff": 96.88176482892791
+            },
+            "20": {
+              "mse": 2.25951206478429,
+              "cosine": 0.13236276941725209,
+              "residual_delta_r2": -0.18687869384171507,
+              "pred_d_eff": 80.9323594243345,
+              "true_d_eff": 86.12959768828182
+            }
+          }
+        },
+        "LeWM + DelayK-Koopman": {
+          "true_initial_d_eff": 85.42473141568532,
+          "horizons": {
+            "1": {
+              "mse": 0.05493282325946981,
+              "cosine": 0.971489031861779,
+              "residual_delta_r2": 0.5694881518610819,
+              "pred_d_eff": 88.48623765510054,
+              "true_d_eff": 87.7040066992122
+            },
+            "5": {
+              "mse": 0.509221129141388,
+              "cosine": 0.6963964508344991,
+              "residual_delta_r2": 0.6017201558127221,
+              "pred_d_eff": 93.08455046105388,
+              "true_d_eff": 94.75011912988306
+            },
+            "10": {
+              "mse": 0.9055235427531965,
+              "cosine": 0.41180462374885407,
+              "residual_delta_r2": 0.5190096174194218,
+              "pred_d_eff": 90.23544393752223,
+              "true_d_eff": 96.88176482892791
+            },
+            "20": {
+              "mse": 1.1607705659433194,
+              "cosine": 0.1894790847435385,
+              "residual_delta_r2": 0.39026930874642607,
+              "pred_d_eff": 79.02799978563476,
+              "true_d_eff": 86.12959768828182
+            }
+          }
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "true_initial_d_eff": 104.93046172629194,
+          "horizons": {
+            "1": {
+              "mse": 0.22213943048519616,
+              "cosine": 0.8921076503996109,
+              "residual_delta_r2": 0.414139423407089,
+              "pred_d_eff": 97.24017600334109,
+              "true_d_eff": 106.25122558029257
+            },
+            "5": {
+              "mse": 0.5211109303002,
+              "cosine": 0.7167840668796877,
+              "residual_delta_r2": 0.5597749066432903,
+              "pred_d_eff": 75.12244580896804,
+              "true_d_eff": 107.48740694112928
+            },
+            "10": {
+              "mse": 0.6953892500984186,
+              "cosine": 0.5615536088199663,
+              "residual_delta_r2": 0.5631055524778459,
+              "pred_d_eff": 63.35338326122948,
+              "true_d_eff": 105.85580358668501
+            },
+            "20": {
+              "mse": 0.7498477683499897,
+              "cosine": 0.44491389815054017,
+              "residual_delta_r2": 0.5818380117166129,
+              "pred_d_eff": 57.10091392416338,
+              "true_d_eff": 103.65270392766479
+            }
+          }
+        },
+        "LeWM + ResidualMLP-2L": {
+          "true_initial_d_eff": 85.42473141568532,
+          "horizons": {
+            "1": {
+              "mse": 0.02303914578368534,
+              "cosine": 0.987643779847812,
+              "residual_delta_r2": 0.819440825314463,
+              "pred_d_eff": 88.95353876656588,
+              "true_d_eff": 87.7040066992122
+            },
+            "5": {
+              "mse": 0.2953534024523788,
+              "cosine": 0.8408451135957156,
+              "residual_delta_r2": 0.7689936642902846,
+              "pred_d_eff": 101.85606027445257,
+              "true_d_eff": 94.75011912988306
+            },
+            "10": {
+              "mse": 1.0640530815098315,
+              "cosine": 0.48376856096343157,
+              "residual_delta_r2": 0.4348028796630088,
+              "pred_d_eff": 109.66377821601954,
+              "true_d_eff": 96.88176482892791
+            },
+            "20": {
+              "mse": 2.8185580083866677,
+              "cosine": 0.08751229921701811,
+              "residual_delta_r2": -0.4805348905408211,
+              "pred_d_eff": 113.21615673958561,
+              "true_d_eff": 86.12959768828182
+            }
+          }
+        }
+      }
+    },
+    "cube": {
+      "display_name": "OGBCube",
+      "regime": "contact",
+      "locked_history_len": 1,
+      "locked_dinov2_mode": "spatial_pca192",
+      "models": {
+        "LeWM-Official": {
+          "success_rate_pct": 66.0,
+          "ci95_pct": [
+            52.0,
+            80.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 20.824587308394985,
+          "step_ms_per_env": 20.824587308394985,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": null,
+          "spectral_radius": null,
+          "koopman_meta": null,
+          "delta_vs_official_pp": 0.0,
+          "delta_vs_official_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_official": 1.0,
+          "delta_vs_zerodyn_pp": 30.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            18.0,
+            44.0
+          ],
+          "mcnemar_p_vs_zerodyn": 6.103515625e-05
+        },
+        "LeWM + ZeroDyn": {
+          "success_rate_pct": 36.0,
+          "ci95_pct": [
+            22.0,
+            50.0
+          ],
+          "episode_successes": [
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.34382405160286,
+          "step_ms_per_env": 1.34382405160286,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": null,
+          "spectral_radius": null,
+          "koopman_meta": null,
+          "delta_vs_official_pp": -30.0,
+          "delta_vs_official_ci95_pp": [
+            -44.0,
+            -18.0
+          ],
+          "mcnemar_p_vs_official": 6.103515625e-05,
+          "delta_vs_zerodyn_pp": 0.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_zerodyn": 1.0
+        },
+        "LeWM + Ridge-DMDc": {
+          "success_rate_pct": 34.0,
+          "ci95_pct": [
+            20.0,
+            48.0
+          ],
+          "episode_successes": [
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.402127985600964,
+          "step_ms_per_env": 1.402127985600964,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 0.22021176599992032,
+          "spectral_radius": 0.9880347359514972,
+          "koopman_meta": {
+            "name": "Ridge-DMDc",
+            "reg_lambda": 100.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 0.22021176599992032,
+            "spectral_radius": 0.9880347359514972,
+            "history_len": 1,
+            "num_parameters": 41856
+          },
+          "delta_vs_official_pp": -32.0,
+          "delta_vs_official_ci95_pp": [
+            -46.0,
+            -20.0
+          ],
+          "mcnemar_p_vs_official": 3.0517578125e-05,
+          "delta_vs_zerodyn_pp": -2.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            -11.999999999999996,
+            8.0
+          ],
+          "mcnemar_p_vs_zerodyn": 1.0
+        },
+        "LeWM + Bilinear-Koopman": {
+          "success_rate_pct": 62.0,
+          "ci95_pct": [
+            48.0,
+            76.0
+          ],
+          "episode_successes": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.749831234395242,
+          "step_ms_per_env": 1.749831234395242,
+          "cpu_rollout_replan_ms": 389.59195199640817,
+          "fit_time_sec": 7.231244386999606,
+          "spectral_radius": 1.0198475997834766,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 7.231244386999606,
+            "spectral_radius": 1.0198475997834766,
+            "history_len": 1,
+            "num_parameters": 963456,
+            "pca_rank": 192
+          },
+          "delta_vs_official_pp": -4.0,
+          "delta_vs_official_ci95_pp": [
+            -18.0,
+            10.0
+          ],
+          "mcnemar_p_vs_official": 0.7744140625,
+          "delta_vs_zerodyn_pp": 26.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            12.0,
+            38.049999999999955
+          ],
+          "mcnemar_p_vs_zerodyn": 0.0009765625
+        },
+        "LeWM + DelayK-Koopman": {
+          "success_rate_pct": 50.0,
+          "ci95_pct": [
+            38.0,
+            64.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.5087553568024306,
+          "step_ms_per_env": 1.5087553568024306,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 2.4513319590005267,
+          "spectral_radius": 1.0152288143111117,
+          "koopman_meta": {
+            "name": "DelayK-Koopman",
+            "reg_lambda": 1.0,
+            "standardize": true,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 2.4513319590005267,
+            "spectral_radius": 1.0152288143111117,
+            "history_len": 3,
+            "num_parameters": 432384,
+            "bilinear_rank": 64
+          },
+          "delta_vs_official_pp": -16.0,
+          "delta_vs_official_ci95_pp": [
+            -30.0,
+            -2.0
+          ],
+          "mcnemar_p_vs_official": 0.057373046875,
+          "delta_vs_zerodyn_pp": 14.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            4.0,
+            26.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.0390625
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "success_rate_pct": 60.0,
+          "ci95_pct": [
+            46.0,
+            72.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 1.7902372403972548,
+          "step_ms_per_env": 1.7902372403972548,
+          "cpu_rollout_replan_ms": null,
+          "fit_time_sec": 5.8445268550003675,
+          "spectral_radius": 0.987299408734746,
+          "koopman_meta": {
+            "name": "Bilinear-Koopman",
+            "reg_lambda": 1000.0,
+            "standardize": false,
+            "max_z_norm_factor": null,
+            "fit_time_sec": 5.8445268550003675,
+            "spectral_radius": 0.987299408734746,
+            "history_len": 1,
+            "num_parameters": 963456,
+            "pca_rank": 192
+          },
+          "delta_vs_official_pp": -6.0,
+          "delta_vs_official_ci95_pp": [
+            -18.0,
+            6.0
+          ],
+          "mcnemar_p_vs_official": 0.548828125,
+          "delta_vs_zerodyn_pp": 24.0,
+          "delta_vs_zerodyn_ci95_pp": [
+            12.0,
+            36.0
+          ],
+          "mcnemar_p_vs_zerodyn": 0.00048828125
+        }
+      },
+      "open_loop": {
+        "LeWM-Official": {
+          "true_initial_d_eff": 121.60650440288869,
+          "horizons": {
+            "1": {
+              "mse": 0.004542836248893887,
+              "cosine": 0.997748180926747,
+              "residual_delta_r2": 0.9866071494706572,
+              "pred_d_eff": 120.8279942865305,
+              "true_d_eff": 121.36768537789966
+            },
+            "5": {
+              "mse": 0.04025397875851667,
+              "cosine": 0.9802286565447831,
+              "residual_delta_r2": 0.9713120339929217,
+              "pred_d_eff": 119.77783859243125,
+              "true_d_eff": 120.36804373730166
+            },
+            "10": {
+              "mse": 0.06478059527945547,
+              "cosine": 0.9678700653823875,
+              "residual_delta_r2": 0.9585284659919706,
+              "pred_d_eff": 117.26623737478866,
+              "true_d_eff": 117.60485629892247
+            },
+            "20": {
+              "mse": 0.08993732802822015,
+              "cosine": 0.9553989053166505,
+              "residual_delta_r2": 0.9314278982852818,
+              "pred_d_eff": 115.73336397953625,
+              "true_d_eff": 116.68999651958157
+            }
+          }
+        },
+        "LeWM + ZeroDyn": {
+          "true_initial_d_eff": 121.60650440288869,
+          "horizons": {
+            "1": {
+              "mse": 0.33934038682484075,
+              "cosine": 0.8206248382781446,
+              "residual_delta_r2": -0.0004179834615545275,
+              "pred_d_eff": 121.60650440288869,
+              "true_d_eff": 121.36768537789966
+            },
+            "5": {
+              "mse": 1.40545389237233,
+              "cosine": 0.30196600691852604,
+              "residual_delta_r2": -0.0016305153527913507,
+              "pred_d_eff": 121.60650440288869,
+              "true_d_eff": 120.36804373730166
+            },
+            "10": {
+              "mse": 1.5661925519481985,
+              "cosine": 0.2225991795415596,
+              "residual_delta_r2": -0.0026522201755840857,
+              "pred_d_eff": 121.60650440288869,
+              "true_d_eff": 117.60485629892247
+            },
+            "20": {
+              "mse": 1.3149351840190688,
+              "cosine": 0.34666451996641345,
+              "residual_delta_r2": -0.0025633534334568164,
+              "pred_d_eff": 121.60650440288869,
+              "true_d_eff": 116.68999651958157
+            }
+          }
+        },
+        "LeWM + Ridge-DMDc": {
+          "true_initial_d_eff": 121.60650440288869,
+          "horizons": {
+            "1": {
+              "mse": 0.25476688761658944,
+              "cosine": 0.8407721033359654,
+              "residual_delta_r2": 0.24891529019879266,
+              "pred_d_eff": 116.38024595845961,
+              "true_d_eff": 121.36768537789966
+            },
+            "5": {
+              "mse": 0.8300792574115804,
+              "cosine": 0.45166465771192,
+              "residual_delta_r2": 0.4084240551062047,
+              "pred_d_eff": 100.16518107749964,
+              "true_d_eff": 120.36804373730166
+            },
+            "10": {
+              "mse": 0.976355049353964,
+              "cosine": 0.3151079572816261,
+              "residual_delta_r2": 0.3749526156942341,
+              "pred_d_eff": 89.4614382876398,
+              "true_d_eff": 117.60485629892247
+            },
+            "20": {
+              "mse": 0.8516833039856824,
+              "cosine": 0.40358738067034916,
+              "residual_delta_r2": 0.3506398796803438,
+              "pred_d_eff": 78.03638545330462,
+              "true_d_eff": 116.68999651958157
+            }
+          }
+        },
+        "LeWM + Bilinear-Koopman": {
+          "true_initial_d_eff": 121.60650440288869,
+          "horizons": {
+            "1": {
+              "mse": 0.14298363327078467,
+              "cosine": 0.9216995170329118,
+              "residual_delta_r2": 0.5784663316877741,
+              "pred_d_eff": 120.86854710357686,
+              "true_d_eff": 121.36768537789966
+            },
+            "5": {
+              "mse": 0.5556173068259594,
+              "cosine": 0.6803136179344578,
+              "residual_delta_r2": 0.6040259645689019,
+              "pred_d_eff": 122.05003456523345,
+              "true_d_eff": 120.36804373730166
+            },
+            "10": {
+              "mse": 0.9515978878300255,
+              "cosine": 0.4598195714221971,
+              "residual_delta_r2": 0.3908017671515981,
+              "pred_d_eff": 118.35872513396644,
+              "true_d_eff": 117.60485629892247
+            },
+            "20": {
+              "mse": 1.099437869797529,
+              "cosine": 0.36102641703614113,
+              "residual_delta_r2": 0.1617411025029183,
+              "pred_d_eff": 113.57519244312086,
+              "true_d_eff": 116.68999651958157
+            }
+          }
+        },
+        "LeWM + DelayK-Koopman": {
+          "true_initial_d_eff": 121.60650440288869,
+          "horizons": {
+            "1": {
+              "mse": 0.17083085600300807,
+              "cosine": 0.8991549400185128,
+              "residual_delta_r2": 0.4963692295083163,
+              "pred_d_eff": 118.95410811642009,
+              "true_d_eff": 121.36768537789966
+            },
+            "5": {
+              "mse": 0.537548160412477,
+              "cosine": 0.6459442420660986,
+              "residual_delta_r2": 0.6169033762949969,
+              "pred_d_eff": 116.23748059138013,
+              "true_d_eff": 120.36804373730166
+            },
+            "10": {
+              "mse": 0.7958587404483772,
+              "cosine": 0.44154019599467953,
+              "residual_delta_r2": 0.4905035577751222,
+              "pred_d_eff": 113.38493818265644,
+              "true_d_eff": 117.60485629892247
+            },
+            "20": {
+              "mse": 0.8674371164048139,
+              "cosine": 0.3776960341641369,
+              "residual_delta_r2": 0.33862849295935604,
+              "pred_d_eff": 103.71585627625561,
+              "true_d_eff": 116.68999651958157
+            }
+          }
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "true_initial_d_eff": 121.14933577811367,
+          "horizons": {
+            "1": {
+              "mse": 0.20118218311031985,
+              "cosine": 0.8876689445637551,
+              "residual_delta_r2": 0.6627362548280136,
+              "pred_d_eff": 95.51383463446324,
+              "true_d_eff": 120.55732810033771
+            },
+            "5": {
+              "mse": 0.33526805552132455,
+              "cosine": 0.8209840558916114,
+              "residual_delta_r2": 0.7408292889603876,
+              "pred_d_eff": 65.11784833330537,
+              "true_d_eff": 119.43726943071991
+            },
+            "10": {
+              "mse": 0.45132046189278735,
+              "cosine": 0.7607543049121188,
+              "residual_delta_r2": 0.6508138566599189,
+              "pred_d_eff": 60.118801508574904,
+              "true_d_eff": 119.42120056703305
+            },
+            "20": {
+              "mse": 0.464442228299723,
+              "cosine": 0.7413000171296873,
+              "residual_delta_r2": 0.684733202291184,
+              "pred_d_eff": 53.79762773926491,
+              "true_d_eff": 118.60380937493272
+            }
+          }
+        }
+      }
+    }
+  },
+  "pusht_contact_diagnostic": {
+    "regime_breakdown": {
+      "LeWM-Official": {
+        "overall": {
+          "count": 2779,
+          "fraction": 1.0,
+          "mse": 0.007994311622727648,
+          "residual_delta_r2": 0.9573941888280358
+        },
+        "free_space": {
+          "count": 1388,
+          "fraction": 0.499460237495502,
+          "mse": 0.005303835381400703,
+          "residual_delta_r2": 0.9602450662299508
+        },
+        "active_contact": {
+          "count": 1391,
+          "fraction": 0.500539762504498,
+          "mse": 0.010678985255338575,
+          "residual_delta_r2": 0.9555351945050417
+        }
+      },
+      "Ridge-DMDc": {
+        "overall": {
+          "count": 2779,
+          "fraction": 1.0,
+          "mse": 0.12922493967544024,
+          "residual_delta_r2": 0.31129362497358903
+        },
+        "free_space": {
+          "count": 1388,
+          "fraction": 0.499460237495502,
+          "mse": 0.10135863092817751,
+          "residual_delta_r2": 0.24026570023212224
+        },
+        "active_contact": {
+          "count": 1391,
+          "fraction": 0.500539762504498,
+          "mse": 0.15703114854761901,
+          "residual_delta_r2": 0.3461588990087604
+        }
+      },
+      "Bilinear-Koopman": {
+        "overall": {
+          "count": 2779,
+          "fraction": 1.0,
+          "mse": 0.08072255124334587,
+          "residual_delta_r2": 0.5697878769429648
+        },
+        "free_space": {
+          "count": 1388,
+          "fraction": 0.499460237495502,
+          "mse": 0.04818032961979012,
+          "residual_delta_r2": 0.6388640153179015
+        },
+        "active_contact": {
+          "count": 1391,
+          "fraction": 0.500539762504498,
+          "mse": 0.11319458834866247,
+          "residual_delta_r2": 0.5286841180449239
+        }
+      },
+      "ResidualMLP-2L": {
+        "overall": {
+          "count": 2779,
+          "fraction": 1.0,
+          "mse": 0.03134579627688678,
+          "residual_delta_r2": 0.8329420792890959
+        },
+        "free_space": {
+          "count": 1388,
+          "fraction": 0.499460237495502,
+          "mse": 0.02014183128088249,
+          "residual_delta_r2": 0.8490267681785553
+        },
+        "active_contact": {
+          "count": 1391,
+          "fraction": 0.500539762504498,
+          "mse": 0.04252559743752944,
+          "residual_delta_r2": 0.8229333243370327
+        }
+      }
+    }
+  },
+  "branch_recommendation": {
+    "recommended_branch": "C",
+    "mean_smooth_gap_pp": -6.9999999999999964,
+    "mean_contact_gap_pp": 18.0,
+    "rationale": "Koopman gap is -7.0 pp (smooth) / 18.0 pp (contact) on a 22.0 GB GPU. Recommend Branch C (full 2x2 ceteris-paribus LeWM vs Pixel-VAE training on TwoRoom + zero-shot distractor-shift audit on pretrained PushT) to stay safely under 6 GPU hours."
+  }
+}

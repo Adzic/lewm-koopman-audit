@@ -108,6 +108,7 @@ def collect_distractor_h5(
 ) -> Path:
     """Collect a deterministic multi-episode HDF5 dataset with resized 224x224 RGB + state + distractor_state."""
     import cv2
+    import stable_worldmodel as swm  # noqa: F401 - registers swm/* Gymnasium envs
     from stable_worldmodel.data.formats.hdf5 import HDF5Writer
 
     if out_h5.is_file():
@@ -135,6 +136,7 @@ def collect_distractor_h5(
                 ep_buf: dict[str, list[np.ndarray]] = {
                     "episode_idx": [],
                     "step_idx": [],
+                    "seed": [],
                     "pixels": [],
                     "action": [],
                     "state": [],
@@ -157,6 +159,7 @@ def collect_distractor_h5(
 
                     ep_buf["episode_idx"].append(np.int64(ep))
                     ep_buf["step_idx"].append(np.int64(step_i))
+                    ep_buf["seed"].append(np.int64(ep_seed))
                     ep_buf["pixels"].append(np.asarray(frame, dtype=np.uint8))
                     ep_buf["action"].append(np.asarray(act, dtype=np.float32))
                     ep_buf["state"].append(ctrl_s)
@@ -294,22 +297,25 @@ def train_ceteris_paribus_models_for_cell(
         print(f"[train] {env_key} | {cell}: both LeWM and Pixel-VAE already complete; skipping.")
         return json.loads(metrics_p.read_text(encoding="utf-8"))
 
+    if device.startswith("cuda"):
+        torch.backends.cuda.matmul.allow_tf32 = True
+        torch.backends.cudnn.allow_tf32 = True
+    use_bf16 = device.startswith("cuda") and torch.cuda.is_bf16_supported()
+
     ds = StridedWindowDataset(train_h5, train_eps, action_scaler=scaler, frameskip=spec.frameskip, num_steps=4)
     loader = DataLoader(ds, batch_size=batch_size, shuffle=True, num_workers=0, drop_last=True)
 
     lewm, pvae = build_matched_lewm_and_pixel_vae(action_block_dim=spec.action_block_dim, seed=seed)
-    lewm = lewm.to(device)
-    pvae = pvae.to(device)
     sigreg = SIGReg().to(device)
 
     def _norm_batch_pixels(u8_btchw: torch.Tensor) -> torch.Tensor:
-        B, T, H, W, C = u8_btchw.shape
         x = u8_btchw.to(device=device, dtype=torch.float32).permute(0, 1, 4, 2, 3) / 255.0
         mean = x.new_tensor((0.485, 0.456, 0.406)).view(1, 1, 3, 1, 1)
         std = x.new_tensor((0.229, 0.224, 0.225)).view(1, 1, 3, 1, 1)
         return (x - mean) / std
 
-    # 1. Train LeWM (exact upstream objective: pred_loss + 0.09 * SIGReg)
+    # 1. Train LeWM (exact upstream objective: pred_loss + 0.09 * SIGReg) — single model on GPU at a time
+    lewm = lewm.to(device)
     lewm_hist: list[dict[str, float]] = []
     lewm_resume_p = ckpt_dir / "lewm_resume.pt"
     start_ep_lewm = 0
@@ -336,13 +342,21 @@ def train_ceteris_paribus_models_for_cell(
             for batch in loader:
                 pix = _norm_batch_pixels(batch["pixels_u8"])
                 act = batch["action"].to(device=device, dtype=torch.float32)
-                out = lewm.encode({"pixels": pix, "action": act})
-                emb = out["emb"]
-                act_emb = out["act_emb"]
-                pred_emb = lewm.predict(emb[:, :3], act_emb[:, :3])
-                tgt_emb = emb[:, 1:]
-                pred_loss = (pred_emb - tgt_emb).pow(2).mean()
-                sig_loss = sigreg(emb.transpose(0, 1))
+                if use_bf16:
+                    with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                        out = lewm.encode({"pixels": pix, "action": act})
+                        emb = out["emb"]
+                        act_emb = out["act_emb"]
+                        pred_emb = lewm.predict(emb[:, :3], act_emb[:, :3])
+                else:
+                    out = lewm.encode({"pixels": pix, "action": act})
+                    emb = out["emb"]
+                    act_emb = out["act_emb"]
+                    pred_emb = lewm.predict(emb[:, :3], act_emb[:, :3])
+
+                tgt_emb = emb[:, 1:].float()
+                pred_loss = (pred_emb.float() - tgt_emb).pow(2).mean()
+                sig_loss = sigreg(emb.float().transpose(0, 1))
                 loss = pred_loss + sigreg_weight * sig_loss
 
                 opt_lewm.zero_grad(set_to_none=True)
@@ -379,7 +393,14 @@ def train_ceteris_paribus_models_for_cell(
         torch.save(lewm.state_dict(), lewm_final_p)
         lewm_resume_p.unlink(missing_ok=True)
 
+    # Free GPU memory before Pixel-VAE training
+    lewm = lewm.to("cpu")
+    del lewm, opt_lewm, sched_lewm, sigreg
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+
     # 2. Train ceteris-paribus Pixel-VAE
+    pvae = pvae.to(device)
     pvae_hist: list[dict[str, float]] = []
     pvae_resume_p = ckpt_dir / "pvae_resume.pt"
     start_ep_pvae = 0
@@ -405,7 +426,11 @@ def train_ceteris_paribus_models_for_cell(
             for batch in loader:
                 pix = _norm_batch_pixels(batch["pixels_u8"])
                 act = batch["action"].to(device=device, dtype=torch.float32)
-                losses = pixel_vae_loss_step(pvae, {"pixels": pix, "action": act})
+                if use_bf16:
+                    with torch.amp.autocast("cuda", dtype=torch.bfloat16):
+                        losses = pixel_vae_loss_step(pvae, {"pixels": pix, "action": act})
+                else:
+                    losses = pixel_vae_loss_step(pvae, {"pixels": pix, "action": act})
                 opt_pvae.zero_grad(set_to_none=True)
                 losses["loss"].backward()
                 torch.nn.utils.clip_grad_norm_(pvae.parameters(), 1.0)
@@ -451,6 +476,11 @@ def train_ceteris_paribus_models_for_cell(
         sample_pix[:, 0],
         figures_dir / f"pixel_vae_{env_key}_{cell}_recon.png",
     )
+
+    pvae = pvae.to("cpu")
+    del pvae, opt_pvae, sched_pvae, ds, loader, sample_batch, sample_pix
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
 
     out_meta = {
         "env": env_key,
@@ -525,19 +555,35 @@ def main() -> None:
                     f"Pixel-VAE Mini Calibration Gate failed on Clean: PSNR={psnr:.2f} dB (< 18.0 dB). "
                     "Inspect decoder reconstruction before training remaining distractor cells."
                 )
-            # Quick 15-episode clean calibration check on Pixel-VAE MPC
+            # Quick 15-episode clean calibration check on BOTH LeWM and Pixel-VAE MPC
             spec = ENV_SPECS[args.env]
-            _, pvae = build_matched_lewm_and_pixel_vae(spec.action_block_dim)
-            pvae.load_state_dict(
+            lewm_cal, pvae_cal = build_matched_lewm_and_pixel_vae(spec.action_block_dim)
+            lewm_cal.load_state_dict(
+                torch.load(ckpt_root / "clean" / "lewm_final.pt", map_location=device, weights_only=True)
+            )
+            pvae_cal.load_state_dict(
                 torch.load(ckpt_root / "clean" / "pixel_vae_final.pt", map_location=device, weights_only=True)
             )
-            pvae = pvae.to(device).eval()
+            lewm_cal = lewm_cal.to(device).eval()
+            pvae_cal = pvae_cal.to(device).eval()
             eval_ds = CachedEvalDataset.from_file(ckpt_root / "clean" / "heldout_test_eval_pack.pt")
             scaler = load_scaler_json(ckpt_root / "clean" / "action_scaler.json")
-            cal_res = run_paired_mpc_evaluation(
+            cal_lewm = run_paired_mpc_evaluation(
+                env_key=args.env,
+                model_name="LeWM-Calibration-Clean",
+                dynamics_model=lewm_cal,
+                eval_dataset=eval_ds,
+                action_scaler=scaler,
+                jsonl_log_path=args.artifact_dir / "results" / "exp2_calibration.jsonl",
+                num_episodes=15,
+                eval_batch_size=5,
+                device=device,
+                pre_wrappers=[make_distractor_pre_wrapper("clean", base_seed=95_000)],
+            )
+            cal_pvae = run_paired_mpc_evaluation(
                 env_key=args.env,
                 model_name="Pixel-VAE-Calibration-Clean",
-                dynamics_model=pvae,
+                dynamics_model=pvae_cal,
                 eval_dataset=eval_ds,
                 action_scaler=scaler,
                 jsonl_log_path=args.artifact_dir / "results" / "exp2_calibration.jsonl",
@@ -547,10 +593,23 @@ def main() -> None:
                 pre_wrappers=[make_distractor_pre_wrapper("clean", base_seed=95_000)],
             )
             print(
-                f"[Mini Calibration Gate] Clean Pixel-VAE 15-ep MPC success = "
-                f"{cal_res['success_rate_pct']:.1f}% (recon saved to {figures_dir})"
+                f"[Mini Calibration Gate] Clean 15-ep MPC | LeWM={cal_lewm['success_rate_pct']:.1f}% "
+                f"| Pixel-VAE={cal_pvae['success_rate_pct']:.1f}% (recon saved to {figures_dir})"
             )
+            del lewm_cal, pvae_cal
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
 
 
 if __name__ == "__main__":
-    main()
+    import traceback
+
+    try:
+        main()
+    except Exception:
+        tb = traceback.format_exc()
+        err_path = Path(os.environ.get("ARTIFACT_DIR", "./artifacts")) / "results" / "last_error.txt"
+        err_path.parent.mkdir(parents=True, exist_ok=True)
+        err_path.write_text(tb, encoding="utf-8")
+        print(tb, file=sys.stderr, flush=True)
+        raise
