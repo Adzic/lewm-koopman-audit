@@ -108,22 +108,23 @@ def plot_fig1_exp1_predictor_swap(
             edgecolor="white",
             linewidth=0.5,
         )
-        for bar, val in zip(bars, means):
+        for bar, val, eh in zip(bars, means, err_hi):
             ax_sr.text(
                 bar.get_x() + bar.get_width() / 2.0,
-                min(103.0, val + 2.2),
+                val + eh + 1.8,
                 f"{val:.0f}",
                 ha="center",
                 va="bottom",
-                fontsize=7.2,
+                fontsize=7.3,
+                fontweight="bold",
             )
 
     ax_sr.set_xticks(x)
     ax_sr.set_xticklabels(env_labels, fontweight="bold")
     ax_sr.set_ylabel("Closed-Loop MPC Success Rate (%)")
-    ax_sr.set_ylim(0, 112)
+    ax_sr.set_ylim(0, 124)
     ax_sr.set_title("A. Closed-Loop CEM Planning Success (95% Paired Bootstrap CI)")
-    ax_sr.legend(loc="upper right", fontsize=8.0, ncol=2)
+    ax_sr.legend(loc="upper center", fontsize=7.9, ncol=3, frameon=True)
 
     # Right panel: average planning latency (ms / MPC replan per env, log scale)
     lat_means = []
@@ -190,7 +191,7 @@ def plot_fig2_exp2_2x2_distractors(
         "Frozen-DINOv2 + Bilinear-Koopman",
     ]
 
-    fig, axes = plt.subplots(2, 2, figsize=(11.2, 7.6), sharey=True, dpi=300)
+    fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.0), sharey=True, dpi=300)
     axes_flat = axes.reshape(-1)
 
     for ax, (cell_key, cell_title) in zip(axes_flat, cells):
@@ -214,10 +215,10 @@ def plot_fig2_exp2_2x2_distractors(
             capsize=3.5,
             edgecolor="white",
         )
-        for bar, val in zip(bars, means):
+        for bar, val, eh in zip(bars, means, hi):
             ax.text(
                 bar.get_x() + bar.get_width() / 2.0,
-                min(104.0, val + 2.5),
+                val + eh + 2.2,
                 f"{val:.1f}%",
                 ha="center",
                 va="bottom",
@@ -230,8 +231,8 @@ def plot_fig2_exp2_2x2_distractors(
         ]
         ax.set_xticks(xs)
         ax.set_xticklabels(short_lbls, fontsize=8.3)
-        ax.set_ylim(0, 114)
-        ax.set_title(cell_title)
+        ax.set_ylim(0, 118)
+        ax.set_title(cell_title, pad=8)
 
     axes[0, 0].set_ylabel("Closed-Loop MPC Success (%)")
     axes[1, 0].set_ylabel("Closed-Loop MPC Success (%)")
@@ -242,7 +243,7 @@ def plot_fig2_exp2_2x2_distractors(
         fontweight="bold",
         y=1.01,
     )
-    fig.tight_layout()
+    fig.tight_layout(h_pad=2.2)
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png, bbox_inches="tight", dpi=300)
     if out_pdf is not None:
@@ -258,38 +259,63 @@ def plot_fig3_variance_allocation_and_rank(
 ) -> None:
     """Fig 3: Two-panel mechanistic diagnostic — (A) Control vs Distractor 5-fold CV R^2; (B) Rollout d_eff."""
     _apply_pub_style()
-    fig, (ax_probe, ax_rank) = plt.subplots(1, 2, figsize=(12.2, 4.7), dpi=300)
+    fig, (ax_probe, ax_rank) = plt.subplots(
+        1, 2, figsize=(13.8, 5.1), gridspec_kw={"width_ratios": [1.35, 1.0]}, dpi=300
+    )
 
-    # Panel A: Control R^2 vs Distractor R^2 across encoders in Predictable-Irrelevant & Unpredictable-Irrelevant
+    # Panel A: Control R^2 vs Distractor R^2 across encoders in all 3 distracted cells
     if exp2_summary and "cells" in exp2_summary:
         probe_cells = [
             ("unpredictable_irrelevant", "Noisy-TV"),
-            ("predictable_irrelevant", "Orbiting-Sprite"),
-            ("unpredictable_relevant", "Action-Slip"),
+            ("predictable_irrelevant", "Sprites"),
+            ("unpredictable_relevant", "Slip"),
         ]
+        enc_short = {
+            "LeWM": "LeWM",
+            "Pixel-VAE": "PixVAE",
+            "Frozen-DINOv2": "DINOv2",
+        }
         enc_order = ["LeWM", "Pixel-VAE", "Frozen-DINOv2"]
         entries_lbl, r2_ctrl_vals, r2_dist_vals = [], [], []
-        for c_key, c_short in probe_cells:
+        group_boundaries: list[float] = []
+        cursor = 0
+        for c_idx, (c_key, c_short) in enumerate(probe_cells):
             probes = exp2_summary["cells"].get(c_key, {}).get("probes", {})
+            added = 0
             for enc in enc_order:
                 if enc in probes:
-                    entries_lbl.append(f"{c_short}\n({enc})")
+                    entries_lbl.append(f"{enc_short[enc]}\n({c_short})")
                     r2_ctrl_vals.append(max(0.0, float(probes[enc]["r2_ctrl"])))
                     r2_dist_vals.append(max(0.0, float(probes[enc]["r2_dist"])))
+                    added += 1
+            cursor += added
+            if c_idx < len(probe_cells) - 1 and added > 0:
+                group_boundaries.append(cursor - 0.5)
 
         x = np.arange(len(entries_lbl))
-        w = 0.36
-        b1 = ax_probe.bar(x - w / 2, r2_ctrl_vals, width=w, label=r"Control State $R^2_{\mathrm{ctrl}}$ (5-fold CV)", color="#0072B2")
-        b2 = ax_probe.bar(x + w / 2, r2_dist_vals, width=w, label=r"Distractor $R^2_{\mathrm{dist}}$ (5-fold CV)", color="#D55E00")
+        w = 0.37
+        b1 = ax_probe.bar(
+            x - w / 2, r2_ctrl_vals, width=w,
+            label=r"Control State $R^2_{\mathrm{ctrl}}$ (5-fold CV)", color="#0072B2", edgecolor="white"
+        )
+        b2 = ax_probe.bar(
+            x + w / 2, r2_dist_vals, width=w,
+            label=r"Distractor $R^2_{\mathrm{dist}}$ (5-fold CV)", color="#D55E00", edgecolor="white"
+        )
         for bar in list(b1) + list(b2):
             v = bar.get_height()
-            ax_probe.text(bar.get_x() + bar.get_width() / 2, v + 0.02, f"{v:.2f}", ha="center", va="bottom", fontsize=7.3)
+            ax_probe.text(
+                bar.get_x() + bar.get_width() / 2, v + 0.018, f"{v:.2f}",
+                ha="center", va="bottom", fontsize=7.1, fontweight="bold"
+            )
+        for gx in group_boundaries:
+            ax_probe.axvline(gx, color="#888888", linestyle=":", linewidth=1.0, alpha=0.8)
         ax_probe.set_xticks(x)
-        ax_probe.set_xticklabels(entries_lbl, fontsize=7.8)
-        ax_probe.set_ylim(0.0, 1.12)
+        ax_probe.set_xticklabels(entries_lbl, fontsize=7.9)
+        ax_probe.set_ylim(0.0, 1.24)
         ax_probe.set_ylabel("Out-of-Sample 5-Fold Episode-CV $R^2$")
         ax_probe.set_title("A. Control vs. Distractor Latent Information Allocation")
-        ax_probe.legend(loc="upper right", fontsize=8.2)
+        ax_probe.legend(loc="upper center", fontsize=8.2, ncol=2, frameon=True)
     else:
         ax_probe.text(0.5, 0.5, "Exp 2 probe results pending", ha="center", va="center")
 
@@ -303,11 +329,13 @@ def plot_fig3_variance_allocation_and_rank(
             env_title = exp1_summary["envs"][pref].get("display_name", pref)
 
     if target_env_rec:
+        all_hs: set[int] = set()
         for m_name, ol_data in target_env_rec.items():
             horiz_dict = ol_data.get("horizons", {})
             hs = sorted(int(k) for k in horiz_dict.keys())
             deffs = [float(horiz_dict[str(h)].get("pred_d_eff", float("nan"))) for h in hs]
             if hs and np.any(np.isfinite(deffs)):
+                all_hs.update(hs)
                 ax_rank.plot(
                     hs,
                     deffs,
@@ -316,6 +344,8 @@ def plot_fig3_variance_allocation_and_rank(
                     label=m_name,
                     color=PALETTE.get(m_name, "#333333"),
                 )
+        if all_hs:
+            ax_rank.set_xticks(sorted(all_hs))
         ax_rank.set_xlabel("Open-Loop Rollout Horizon $h$ (5-step action blocks)")
         ax_rank.set_ylabel(r"Predicted Latent Effective Rank $d_{\mathrm{eff}}$")
         ax_rank.set_title(f"B. Latent Effective Rank vs. Horizon ({env_title})")

@@ -1,0 +1,1868 @@
+{
+  "stage": "exp2_distractor_2x2",
+  "env": "tworoom",
+  "env_display_name": "TwoRoom",
+  "num_episodes": 50,
+  "cells": {
+    "clean": {
+      "label": "Clean (0,0)",
+      "models": {
+        "LeWM-Enc + Transformer": {
+          "success_rate_pct": 88.0,
+          "ci95_pct": [
+            78.0,
+            96.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 30.8221119644105,
+          "delta_vs_lewm_tf_pp": 0.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 1.0
+        },
+        "LeWM-Enc + Bilinear-Koopman": {
+          "success_rate_pct": 92.0,
+          "ci95_pct": [
+            84.0,
+            98.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.1510433848376698,
+          "delta_vs_lewm_tf_pp": 4.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            -2.0,
+            12.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.625
+        },
+        "Pixel-VAE-Enc + Transformer": {
+          "success_rate_pct": 66.0,
+          "ci95_pct": [
+            53.95,
+            78.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 26.19552173158736,
+          "delta_vs_lewm_tf_pp": -22.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            -33.99999999999999,
+            -10.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.0009765625
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "success_rate_pct": 96.0,
+          "ci95_pct": [
+            90.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.2918753659488889,
+          "delta_vs_lewm_tf_pp": 8.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            0.0,
+            18.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.21875
+        }
+      },
+      "probes": {
+        "LeWM": {
+          "r2_ctrl": 0.9684558355748558,
+          "r2_ctrl_per_dim": [
+            0.9838120317689995,
+            0.9530996393807122
+          ],
+          "r2_dist": 0.0,
+          "r2_dist_per_dim": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "initial_d_eff": 32.126268068986356,
+          "rollout_h10_d_eff": 28.64106997285193
+        },
+        "Pixel-VAE": {
+          "r2_ctrl": 0.2767711813513096,
+          "r2_ctrl_per_dim": [
+            0.21606047605924084,
+            0.3374818866433784
+          ],
+          "r2_dist": 0.0,
+          "r2_dist_per_dim": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "initial_d_eff": 7.36318965763703,
+          "rollout_h10_d_eff": 21.553350366600576
+        },
+        "Frozen-DINOv2": {
+          "r2_ctrl": 0.9979973838719367,
+          "r2_ctrl_per_dim": [
+            0.9983497494888169,
+            0.9976450182550566
+          ],
+          "r2_dist": 0.0,
+          "r2_dist_per_dim": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "initial_d_eff": 63.69654010804358,
+          "rollout_h10_d_eff": 39.62027145325685
+        }
+      },
+      "open_loop": {
+        "LeWM-Enc + Transformer": {
+          "true_initial_d_eff": 31.833649299513286,
+          "horizons": {
+            "1": {
+              "mse": 0.010598104318677165,
+              "cosine": 0.9939030502962933,
+              "residual_delta_r2": 0.9888306634770471,
+              "pred_d_eff": 32.94443139847268,
+              "true_d_eff": 31.808231695947534
+            },
+            "5": {
+              "mse": 0.03127897695144592,
+              "cosine": 0.9811464814611058,
+              "residual_delta_r2": 0.9808709802425369,
+              "pred_d_eff": 30.216395283994608,
+              "true_d_eff": 29.44461997274139
+            },
+            "10": {
+              "mse": 0.06492092461886609,
+              "cosine": 0.9695049007761262,
+              "residual_delta_r2": 0.9627596852914078,
+              "pred_d_eff": 28.64106997285193,
+              "true_d_eff": 28.429088882394193
+            },
+            "15": {
+              "mse": 0.09551434233097675,
+              "cosine": 0.9583729607656803,
+              "residual_delta_r2": 0.9455756659497783,
+              "pred_d_eff": 26.312555169570444,
+              "true_d_eff": 26.10202754065484
+            }
+          }
+        },
+        "LeWM-Enc + Bilinear-Koopman": {
+          "true_initial_d_eff": 31.833649299513286,
+          "horizons": {
+            "1": {
+              "mse": 0.495753320623543,
+              "cosine": 0.7215823024558911,
+              "residual_delta_r2": 0.4775258382145391,
+              "pred_d_eff": 32.11816543689808,
+              "true_d_eff": 31.808231695947534
+            },
+            "5": {
+              "mse": 1.092205544008395,
+              "cosine": 0.4461710782973285,
+              "residual_delta_r2": 0.3320490800265299,
+              "pred_d_eff": 27.74083980398185,
+              "true_d_eff": 29.44461997274139
+            },
+            "10": {
+              "mse": 3.2395316626887376,
+              "cosine": 0.3398145480280026,
+              "residual_delta_r2": -0.8582788112650976,
+              "pred_d_eff": 20.7490291887887,
+              "true_d_eff": 28.429088882394193
+            },
+            "15": {
+              "mse": 13.804257025340751,
+              "cosine": 0.32892048759916337,
+              "residual_delta_r2": -6.865703488371417,
+              "pred_d_eff": 13.020753066579921,
+              "true_d_eff": 26.10202754065484
+            }
+          }
+        },
+        "Pixel-VAE-Enc + Transformer": {
+          "true_initial_d_eff": 6.114352020828957,
+          "horizons": {
+            "1": {
+              "mse": 1.1741688700525426e-06,
+              "cosine": 0.9999956495485636,
+              "residual_delta_r2": -57207.366142475796,
+              "pred_d_eff": 20.685603169751516,
+              "true_d_eff": 6.1439208366067515
+            },
+            "5": {
+              "mse": 1.1829724968602752e-06,
+              "cosine": 0.9999956406804396,
+              "residual_delta_r2": -23750.14902272425,
+              "pred_d_eff": 21.49934874071961,
+              "true_d_eff": 6.511371485703631
+            },
+            "10": {
+              "mse": 1.1837539089014174e-06,
+              "cosine": 0.9999956339073868,
+              "residual_delta_r2": -20992.607329454502,
+              "pred_d_eff": 21.553350366600576,
+              "true_d_eff": 5.956570005883012
+            },
+            "15": {
+              "mse": 1.1825604972956864e-06,
+              "cosine": 0.9999956346164166,
+              "residual_delta_r2": -21013.36270836474,
+              "pred_d_eff": 21.731829648655843,
+              "true_d_eff": 5.4789603422732105
+            }
+          }
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "true_initial_d_eff": 55.67679614221772,
+          "horizons": {
+            "1": {
+              "mse": 0.13949084037167206,
+              "cosine": 0.9335288543840136,
+              "residual_delta_r2": 0.6603960681483702,
+              "pred_d_eff": 52.832809597271066,
+              "true_d_eff": 53.322965801612135
+            },
+            "5": {
+              "mse": 0.34962439178469235,
+              "cosine": 0.8448361370523407,
+              "residual_delta_r2": 0.7879458062082073,
+              "pred_d_eff": 44.37329550183252,
+              "true_d_eff": 45.20355448769986
+            },
+            "10": {
+              "mse": 0.6560302953318949,
+              "cosine": 0.7705705128588457,
+              "residual_delta_r2": 0.6013620843557355,
+              "pred_d_eff": 39.62027145325685,
+              "true_d_eff": 42.10495097002855
+            },
+            "15": {
+              "mse": 0.9536762769466303,
+              "cosine": 0.7404864179369707,
+              "residual_delta_r2": 0.41539697072053294,
+              "pred_d_eff": 37.057925322790354,
+              "true_d_eff": 36.83376456215547
+            }
+          }
+        }
+      }
+    },
+    "unpredictable_irrelevant": {
+      "label": "Noisy-TV (Unpred, Irrel)",
+      "models": {
+        "LeWM-Enc + Transformer": {
+          "success_rate_pct": 84.0,
+          "ci95_pct": [
+            72.0,
+            94.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 23.83014684213679,
+          "delta_vs_lewm_tf_pp": 0.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 1.0
+        },
+        "LeWM-Enc + Bilinear-Koopman": {
+          "success_rate_pct": 96.0,
+          "ci95_pct": [
+            90.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.1466259254735511,
+          "delta_vs_lewm_tf_pp": 12.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            4.0,
+            22.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.03125
+        },
+        "Pixel-VAE-Enc + Transformer": {
+          "success_rate_pct": 66.0,
+          "ci95_pct": [
+            53.95,
+            78.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 26.209869902007632,
+          "delta_vs_lewm_tf_pp": -18.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            -30.0,
+            -8.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.00390625
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "success_rate_pct": 96.0,
+          "ci95_pct": [
+            90.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.1377847735859417,
+          "delta_vs_lewm_tf_pp": 12.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            0.0,
+            24.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.109375
+        }
+      },
+      "probes": {
+        "LeWM": {
+          "r2_ctrl": 0.98855424496657,
+          "r2_ctrl_per_dim": [
+            0.99231105584773,
+            0.9847974340854099
+          ],
+          "r2_dist": -0.025546951174190452,
+          "r2_dist_per_dim": [
+            -0.03145066136723318,
+            -0.023122074324699815,
+            -0.020492392074804355,
+            -0.04027812566222777,
+            -0.019890767817528854,
+            -0.02618196509306303,
+            -0.01826410958190383,
+            -0.02469551347206278
+          ],
+          "initial_d_eff": 31.528899716422266,
+          "rollout_h10_d_eff": 27.316326658584956
+        },
+        "Pixel-VAE": {
+          "r2_ctrl": 0.16077562831539977,
+          "r2_ctrl_per_dim": [
+            0.27373365470985067,
+            0.04781760192094886
+          ],
+          "r2_dist": 0.6616756372120274,
+          "r2_dist_per_dim": [
+            0.7766405033162971,
+            0.790812355759313,
+            0.8151742329071772,
+            0.7824292984173955,
+            0.8263629432945783,
+            0.8352985892092536,
+            0.22624310576062845,
+            0.24044406903157567
+          ],
+          "initial_d_eff": 28.216309842453764,
+          "rollout_h10_d_eff": 16.278788506648503
+        },
+        "Frozen-DINOv2": {
+          "r2_ctrl": 0.996346700760087,
+          "r2_ctrl_per_dim": [
+            0.9958685580640225,
+            0.9968248434561516
+          ],
+          "r2_dist": 0.29684682765134407,
+          "r2_dist_per_dim": [
+            0.20647226665166574,
+            0.2818278526252507,
+            0.23049794129006562,
+            0.36653591949622777,
+            0.3571984081139715,
+            0.2810639527382257,
+            0.23989307704652574,
+            0.41128520324882
+          ],
+          "initial_d_eff": 87.91756427059764,
+          "rollout_h10_d_eff": 28.189793663524615
+        }
+      },
+      "open_loop": {
+        "LeWM-Enc + Transformer": {
+          "true_initial_d_eff": 31.44849750576525,
+          "horizons": {
+            "1": {
+              "mse": 0.01015815798077775,
+              "cosine": 0.9944898453708422,
+              "residual_delta_r2": 0.9873462223086289,
+              "pred_d_eff": 32.3065572696857,
+              "true_d_eff": 31.26589190845906
+            },
+            "5": {
+              "mse": 0.024907484617372216,
+              "cosine": 0.9864122629717841,
+              "residual_delta_r2": 0.9847007921829358,
+              "pred_d_eff": 28.93800493472291,
+              "true_d_eff": 28.313634099464263
+            },
+            "10": {
+              "mse": 0.037025600053614355,
+              "cosine": 0.9835881255991319,
+              "residual_delta_r2": 0.9788107315970329,
+              "pred_d_eff": 27.316326658584956,
+              "true_d_eff": 27.11563783977948
+            },
+            "15": {
+              "mse": 0.052709546339342384,
+              "cosine": 0.9772609786678317,
+              "residual_delta_r2": 0.9705537001937259,
+              "pred_d_eff": 24.758593500419682,
+              "true_d_eff": 24.59705829870749
+            }
+          }
+        },
+        "LeWM-Enc + Bilinear-Koopman": {
+          "true_initial_d_eff": 31.44849750576525,
+          "horizons": {
+            "1": {
+              "mse": 0.3741055502607873,
+              "cosine": 0.795812174951192,
+              "residual_delta_r2": 0.5339855439277558,
+              "pred_d_eff": 31.813625554730503,
+              "true_d_eff": 31.26589190845906
+            },
+            "5": {
+              "mse": 1.2723239342225818,
+              "cosine": 0.4374641476777359,
+              "residual_delta_r2": 0.2184859860670394,
+              "pred_d_eff": 28.654772706452196,
+              "true_d_eff": 28.313634099464263
+            },
+            "10": {
+              "mse": 6.465036968054406,
+              "cosine": 0.368455555107713,
+              "residual_delta_r2": -2.6998564061850265,
+              "pred_d_eff": 18.64940257816502,
+              "true_d_eff": 27.11563783977948
+            },
+            "15": {
+              "mse": 59.95027208782228,
+              "cosine": 0.3612393126588291,
+              "residual_delta_r2": -32.491346595940875,
+              "pred_d_eff": 10.161406979576904,
+              "true_d_eff": 24.59705829870749
+            }
+          }
+        },
+        "Pixel-VAE-Enc + Transformer": {
+          "true_initial_d_eff": 25.874041768800893,
+          "horizons": {
+            "1": {
+              "mse": 1.918182611539562e-06,
+              "cosine": 0.999994802189835,
+              "residual_delta_r2": -32041.711420509106,
+              "pred_d_eff": 14.196640837956966,
+              "true_d_eff": 26.070789307584835
+            },
+            "5": {
+              "mse": 1.9218419389042422e-06,
+              "cosine": 0.9999948016708526,
+              "residual_delta_r2": -29252.196563508347,
+              "pred_d_eff": 15.406442376795175,
+              "true_d_eff": 26.13419128464472
+            },
+            "10": {
+              "mse": 1.929742028443453e-06,
+              "cosine": 0.9999947999291942,
+              "residual_delta_r2": -23622.13006388115,
+              "pred_d_eff": 16.278788506648503,
+              "true_d_eff": 25.023030552793365
+            },
+            "15": {
+              "mse": 1.932493661127704e-06,
+              "cosine": 0.9999948010050752,
+              "residual_delta_r2": -24069.717868321222,
+              "pred_d_eff": 16.204690571269385,
+              "true_d_eff": 25.913922006704908
+            }
+          }
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "true_initial_d_eff": 73.99901202218096,
+          "horizons": {
+            "1": {
+              "mse": 0.17172553301468738,
+              "cosine": 0.9147325861641441,
+              "residual_delta_r2": 0.6341410878281668,
+              "pred_d_eff": 46.638172479668306,
+              "true_d_eff": 72.29528381008889
+            },
+            "5": {
+              "mse": 0.3541935430761177,
+              "cosine": 0.8369762714550565,
+              "residual_delta_r2": 0.78952404926213,
+              "pred_d_eff": 28.703111710932617,
+              "true_d_eff": 68.70463028104524
+            },
+            "10": {
+              "mse": 0.5672230699129683,
+              "cosine": 0.7688948223169567,
+              "residual_delta_r2": 0.6580686751713398,
+              "pred_d_eff": 28.189793663524615,
+              "true_d_eff": 67.92415679742113
+            },
+            "15": {
+              "mse": 0.715111351691483,
+              "cosine": 0.7516461520650427,
+              "residual_delta_r2": 0.5630393852263322,
+              "pred_d_eff": 27.889747064364546,
+              "true_d_eff": 65.63787690635097
+            }
+          }
+        }
+      }
+    },
+    "predictable_irrelevant": {
+      "label": "Orbiting-Sprite (Pred, Irrel)",
+      "models": {
+        "LeWM-Enc + Transformer": {
+          "success_rate_pct": 82.0,
+          "ci95_pct": [
+            72.0,
+            92.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 23.590066606401525,
+          "delta_vs_lewm_tf_pp": 0.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 1.0
+        },
+        "LeWM-Enc + Bilinear-Koopman": {
+          "success_rate_pct": 98.0,
+          "ci95_pct": [
+            94.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.1737358421676463,
+          "delta_vs_lewm_tf_pp": 16.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            6.0,
+            26.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.0078125
+        },
+        "Pixel-VAE-Enc + Transformer": {
+          "success_rate_pct": 66.0,
+          "ci95_pct": [
+            53.95,
+            78.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 26.153906861993892,
+          "delta_vs_lewm_tf_pp": -16.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            -26.0,
+            -8.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.0078125
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "success_rate_pct": 96.0,
+          "ci95_pct": [
+            90.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.1329959876799576,
+          "delta_vs_lewm_tf_pp": 14.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            4.0,
+            24.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.015625
+        }
+      },
+      "probes": {
+        "LeWM": {
+          "r2_ctrl": 0.957987738253736,
+          "r2_ctrl_per_dim": [
+            0.9942471621720577,
+            0.9217283143354142
+          ],
+          "r2_dist": -0.014919431430509555,
+          "r2_dist_per_dim": [
+            -0.026408509896941768,
+            -0.02048985802798242,
+            -0.020489858097110236,
+            -0.026408509467603647,
+            -0.007819339478926768,
+            -0.005203849118949888,
+            -0.011063630517170742,
+            -0.0014718968393909737
+          ],
+          "initial_d_eff": 33.07578424598153,
+          "rollout_h10_d_eff": 27.410273970519928
+        },
+        "Pixel-VAE": {
+          "r2_ctrl": 0.0920973770417286,
+          "r2_ctrl_per_dim": [
+            0.17564039210161597,
+            0.00855436198184123
+          ],
+          "r2_dist": 0.10286480416626906,
+          "r2_dist_per_dim": [
+            -0.0012955007628343562,
+            0.15456490327649441,
+            0.15456490283942403,
+            -0.0012955007061812296,
+            0.06694791045519544,
+            0.04717766662208589,
+            0.0057765063652275295,
+            0.39647754524074075
+          ],
+          "initial_d_eff": 22.344226290632033,
+          "rollout_h10_d_eff": 12.855525395746666
+        },
+        "Frozen-DINOv2": {
+          "r2_ctrl": 0.9890847507286399,
+          "r2_ctrl_per_dim": [
+            0.988452468412996,
+            0.9897170330442837
+          ],
+          "r2_dist": 0.7517889402156507,
+          "r2_dist_per_dim": [
+            0.7642916909462694,
+            0.7745049650071947,
+            0.7745049653609961,
+            0.7642916916586222,
+            0.715900478419513,
+            0.7308885438344204,
+            0.6610643788105355,
+            0.8288648076876546
+          ],
+          "initial_d_eff": 106.91183064835818,
+          "rollout_h10_d_eff": 33.81873418190727
+        }
+      },
+      "open_loop": {
+        "LeWM-Enc + Transformer": {
+          "true_initial_d_eff": 32.321023927252334,
+          "horizons": {
+            "1": {
+              "mse": 0.010474150436842295,
+              "cosine": 0.9942882533993699,
+              "residual_delta_r2": 0.9883366322374969,
+              "pred_d_eff": 32.669714293526724,
+              "true_d_eff": 32.20057120037988
+            },
+            "5": {
+              "mse": 0.028698855320328943,
+              "cosine": 0.9840573284136158,
+              "residual_delta_r2": 0.9829606782188529,
+              "pred_d_eff": 29.32320357665723,
+              "true_d_eff": 29.291250103457163
+            },
+            "10": {
+              "mse": 0.05315480743858104,
+              "cosine": 0.9777041712432816,
+              "residual_delta_r2": 0.9704855395725405,
+              "pred_d_eff": 27.410273970519928,
+              "true_d_eff": 27.794805648458834
+            },
+            "15": {
+              "mse": 0.0743312203505977,
+              "cosine": 0.9697707048673346,
+              "residual_delta_r2": 0.9585545546164916,
+              "pred_d_eff": 25.32061569533243,
+              "true_d_eff": 25.72905327915033
+            }
+          }
+        },
+        "LeWM-Enc + Bilinear-Koopman": {
+          "true_initial_d_eff": 32.321023927252334,
+          "horizons": {
+            "1": {
+              "mse": 0.43686583980283433,
+              "cosine": 0.7628376052140357,
+              "residual_delta_r2": 0.5135331516174664,
+              "pred_d_eff": 32.679721547848686,
+              "true_d_eff": 32.20057120037988
+            },
+            "5": {
+              "mse": 1.2007726753967884,
+              "cosine": 0.4550831919432876,
+              "residual_delta_r2": 0.2870673142283292,
+              "pred_d_eff": 28.360218266848737,
+              "true_d_eff": 29.291250103457163
+            },
+            "10": {
+              "mse": 4.447745897305351,
+              "cosine": 0.3826308861596114,
+              "residual_delta_r2": -1.4696321293063939,
+              "pred_d_eff": 20.206034709860564,
+              "true_d_eff": 27.794805648458834
+            },
+            "15": {
+              "mse": 31.930643719372103,
+              "cosine": 0.36902017915439117,
+              "residual_delta_r2": -16.80382111432481,
+              "pred_d_eff": 10.948550277190732,
+              "true_d_eff": 25.72905327915033
+            }
+          }
+        },
+        "Pixel-VAE-Enc + Transformer": {
+          "true_initial_d_eff": 18.322800361393504,
+          "horizons": {
+            "1": {
+              "mse": 1.8727179044063901e-06,
+              "cosine": 0.9999966929590801,
+              "residual_delta_r2": -66378.19299343147,
+              "pred_d_eff": 10.882997720257395,
+              "true_d_eff": 18.39086820589538
+            },
+            "5": {
+              "mse": 1.810059944492301e-06,
+              "cosine": 0.9999966962982394,
+              "residual_delta_r2": -39858.12560281381,
+              "pred_d_eff": 12.962420936583312,
+              "true_d_eff": 18.931133036442095
+            },
+            "10": {
+              "mse": 1.8368960448999185e-06,
+              "cosine": 0.9999966946754338,
+              "residual_delta_r2": -39043.19334214379,
+              "pred_d_eff": 12.855525395746666,
+              "true_d_eff": 18.48816296415673
+            },
+            "15": {
+              "mse": 1.8517053860788014e-06,
+              "cosine": 0.999996693318597,
+              "residual_delta_r2": -38960.008963136446,
+              "pred_d_eff": 12.58254185239221,
+              "true_d_eff": 19.795412192674192
+            }
+          }
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "true_initial_d_eff": 88.27612618204596,
+          "horizons": {
+            "1": {
+              "mse": 0.2889397466296225,
+              "cosine": 0.8448878377011952,
+              "residual_delta_r2": 0.705814705074524,
+              "pred_d_eff": 60.83186685069928,
+              "true_d_eff": 87.99480461546484
+            },
+            "5": {
+              "mse": 0.5110677511789725,
+              "cosine": 0.7078506689237269,
+              "residual_delta_r2": 0.7276430642788708,
+              "pred_d_eff": 36.75366455501412,
+              "true_d_eff": 87.31654985667564
+            },
+            "10": {
+              "mse": 0.6563786160246391,
+              "cosine": 0.615361421266117,
+              "residual_delta_r2": 0.6364103554009228,
+              "pred_d_eff": 33.81873418190727,
+              "true_d_eff": 86.52480525108231
+            },
+            "15": {
+              "mse": 0.7053231558217151,
+              "cosine": 0.5800945293930752,
+              "residual_delta_r2": 0.6263863357501368,
+              "pred_d_eff": 33.92793684559705,
+              "true_d_eff": 84.5027344703461
+            }
+          }
+        }
+      }
+    },
+    "unpredictable_relevant": {
+      "label": "Action-Slip (Unpred, Rel)",
+      "models": {
+        "LeWM-Enc + Transformer": {
+          "success_rate_pct": 84.0,
+          "ci95_pct": [
+            74.0,
+            94.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 23.309445561206665,
+          "delta_vs_lewm_tf_pp": 0.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 1.0
+        },
+        "LeWM-Enc + Bilinear-Koopman": {
+          "success_rate_pct": 100.0,
+          "ci95_pct": [
+            100.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.1710863757710976,
+          "delta_vs_lewm_tf_pp": 16.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            6.0,
+            26.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.0078125
+        },
+        "Pixel-VAE-Enc + Transformer": {
+          "success_rate_pct": 68.0,
+          "ci95_pct": [
+            56.00000000000001,
+            80.0
+          ],
+          "episode_successes": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            false,
+            false,
+            true,
+            false,
+            true,
+            true,
+            false,
+            true
+          ],
+          "replan_ms_per_env": 26.14946944919211,
+          "delta_vs_lewm_tf_pp": -16.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            -26.0,
+            -8.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.0078125
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "success_rate_pct": 98.0,
+          "ci95_pct": [
+            94.0,
+            100.0
+          ],
+          "episode_successes": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ],
+          "replan_ms_per_env": 1.2228948101093955,
+          "delta_vs_lewm_tf_pp": 14.0,
+          "delta_vs_lewm_tf_ci95_pp": [
+            6.0,
+            24.0
+          ],
+          "mcnemar_p_vs_lewm_tf": 0.015625
+        }
+      },
+      "probes": {
+        "LeWM": {
+          "r2_ctrl": 0.988072325296644,
+          "r2_ctrl_per_dim": [
+            0.9926901943401369,
+            0.9834544562531511
+          ],
+          "r2_dist": -0.0153568190697147,
+          "r2_dist_per_dim": [
+            -0.014922297449901256,
+            -0.009713381644596675,
+            -0.029035959128910216,
+            -0.007755638055450653,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "initial_d_eff": 24.654001704270527,
+          "rollout_h10_d_eff": 23.103939750413332
+        },
+        "Pixel-VAE": {
+          "r2_ctrl": 0.31771081624460645,
+          "r2_ctrl_per_dim": [
+            0.27491904598907735,
+            0.36050258650013556
+          ],
+          "r2_dist": 0.42247283010909686,
+          "r2_dist_per_dim": [
+            0.994020845800883,
+            -0.018441122225161477,
+            -0.017082578972991147,
+            0.7313941758336571,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "initial_d_eff": 8.192322572220787,
+          "rollout_h10_d_eff": 22.3145643508767
+        },
+        "Frozen-DINOv2": {
+          "r2_ctrl": 0.998461857896473,
+          "r2_ctrl_per_dim": [
+            0.998562214213018,
+            0.998361501579928
+          ],
+          "r2_dist": 0.21206615136975632,
+          "r2_dist_per_dim": [
+            0.9586203032849914,
+            -0.385354775298709,
+            -0.3420891107523856,
+            0.6170881882451285,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "initial_d_eff": 68.54102126455021,
+          "rollout_h10_d_eff": 28.22223932939957
+        }
+      },
+      "open_loop": {
+        "LeWM-Enc + Transformer": {
+          "true_initial_d_eff": 24.24039459103702,
+          "horizons": {
+            "1": {
+              "mse": 0.05853727731496779,
+              "cosine": 0.963123634659629,
+              "residual_delta_r2": 0.8729989403723747,
+              "pred_d_eff": 26.011483838472408,
+              "true_d_eff": 24.136118193901876
+            },
+            "5": {
+              "mse": 0.15133002646432056,
+              "cosine": 0.9062406777702057,
+              "residual_delta_r2": 0.9040676516641101,
+              "pred_d_eff": 24.15038537537395,
+              "true_d_eff": 22.109322901108243
+            },
+            "10": {
+              "mse": 0.23434391888705144,
+              "cosine": 0.8746421354638074,
+              "residual_delta_r2": 0.86511870747481,
+              "pred_d_eff": 23.103939750413332,
+              "true_d_eff": 22.295964226235053
+            },
+            "15": {
+              "mse": 0.2269415475427466,
+              "cosine": 0.8849868430482415,
+              "residual_delta_r2": 0.870815674936196,
+              "pred_d_eff": 21.294176227184177,
+              "true_d_eff": 20.655916092316204
+            }
+          }
+        },
+        "LeWM-Enc + Bilinear-Koopman": {
+          "true_initial_d_eff": 24.24039459103702,
+          "horizons": {
+            "1": {
+              "mse": 0.11238205890874217,
+              "cosine": 0.9393787535553176,
+              "residual_delta_r2": 0.7561786058523259,
+              "pred_d_eff": 22.436167810786788,
+              "true_d_eff": 24.136118193901876
+            },
+            "5": {
+              "mse": 0.6489903645548171,
+              "cosine": 0.6766567480183286,
+              "residual_delta_r2": 0.5885868047886194,
+              "pred_d_eff": 20.591443286564044,
+              "true_d_eff": 22.109322901108243
+            },
+            "10": {
+              "mse": 1.0354697694327215,
+              "cosine": 0.5573096140161863,
+              "residual_delta_r2": 0.4040148277149809,
+              "pred_d_eff": 20.497328351382986,
+              "true_d_eff": 22.295964226235053
+            },
+            "15": {
+              "mse": 1.1988427460579094,
+              "cosine": 0.5653464526675306,
+              "residual_delta_r2": 0.31757012903088255,
+              "pred_d_eff": 18.950378627909494,
+              "true_d_eff": 20.655916092316204
+            }
+          }
+        },
+        "Pixel-VAE-Enc + Transformer": {
+          "true_initial_d_eff": 6.848087490829136,
+          "horizons": {
+            "1": {
+              "mse": 3.154189390897896e-06,
+              "cosine": 0.9999955843306789,
+              "residual_delta_r2": -119312.70278711048,
+              "pred_d_eff": 21.870522515923042,
+              "true_d_eff": 6.715927440397756
+            },
+            "5": {
+              "mse": 3.1530495602678436e-06,
+              "cosine": 0.9999955868282815,
+              "residual_delta_r2": -51111.7728180532,
+              "pred_d_eff": 22.69257270770056,
+              "true_d_eff": 7.37412896787912
+            },
+            "10": {
+              "mse": 3.167127343006701e-06,
+              "cosine": 0.9999955883242981,
+              "residual_delta_r2": -46529.70295276241,
+              "pred_d_eff": 22.3145643508767,
+              "true_d_eff": 7.407791806634533
+            },
+            "15": {
+              "mse": 3.167756538344002e-06,
+              "cosine": 0.9999955869391977,
+              "residual_delta_r2": -42900.18324811687,
+              "pred_d_eff": 23.17811846486109,
+              "true_d_eff": 6.406523621873089
+            }
+          }
+        },
+        "Frozen-DINOv2 + Bilinear-Koopman": {
+          "true_initial_d_eff": 58.053116806854334,
+          "horizons": {
+            "1": {
+              "mse": 0.1921371567152038,
+              "cosine": 0.9048122235081393,
+              "residual_delta_r2": 0.6354843859846727,
+              "pred_d_eff": 44.98449620204763,
+              "true_d_eff": 55.981049659042405
+            },
+            "5": {
+              "mse": 0.3637364627125098,
+              "cosine": 0.8204898397829442,
+              "residual_delta_r2": 0.780687714999268,
+              "pred_d_eff": 29.259298036069964,
+              "true_d_eff": 49.44439764890073
+            },
+            "10": {
+              "mse": 0.43060024101710553,
+              "cosine": 0.782232606171776,
+              "residual_delta_r2": 0.7523419489178886,
+              "pred_d_eff": 28.22223932939957,
+              "true_d_eff": 49.83033301557589
+            },
+            "15": {
+              "mse": 0.5064466692300155,
+              "cosine": 0.7543334543033409,
+              "residual_delta_r2": 0.7022044118474167,
+              "pred_d_eff": 28.34760624889361,
+              "true_d_eff": 44.45218391064564
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -11,6 +11,24 @@ See [`PRE_REGISTRATION.md`](PRE_REGISTRATION.md) for frozen hypotheses, hard pil
 
 ---
 
+## Headline Results & Pre-Registered Verdicts
+
+Full tables, 95% paired bootstrap CIs, exact McNemar $p$-values, and caveats are in **[`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md)**.
+
+- **`H1` — `H1-Partial` (Smooth-vs-Contact Regime Split):** `<1–7s` CPU closed-form `Bilinear-Koopman` / `DelayK-Koopman` (12–19× faster GPU replanning: `1.1–1.7 ms/env` vs. `18.9–25.1 ms/env`) beat or matched `LeWM-Official` on **3 of 4** environments (`TwoRoom`: **100%** vs. `72%`, $p=0.0001$; `OGBCube`: **62%** vs. `66%`, $p=0.774$; `Reacher`: **42%** vs. `56%`, $p=0.248$), while lagging on `PushT` (**62%** vs. `94%`, $p=0.0001$). Pure linear `Ridge-DMDc` failed badly (`10–66%`), showing bilinear $a_t \otimes z_t$ gating is essential.
+- **`H2` — `H2-Strong` (Zero-JEPA `Frozen-DINOv2` Competitive):** `Frozen-DINOv2 (Spatial-PCA192) + Bilinear-Koopman` matched `LeWM + Bilinear-Koopman` within `≤ 2 pp` on **3 of 4** environments (`TwoRoom`: **100%**, `Reacher`: **34%**, `OGBCube`: **60%** vs. `62%`), with a large JEPA encoder advantage appearing only on `PushT` (`62%` vs. `22%`).
+- **`H3a` — Supported (`Pixel-VAE` Clean-Baseline Caveat Noted):** On `TwoRoom` `Noisy-TV`, `LeWM` beat `Pixel-VAE` by **+18.0 pp** ($p=0.004$), and 5-fold CV probes confirmed `Pixel-VAE` absorbs Noisy-TV variance ($R^2_{\text{dist}}=0.662$, $d_{\text{eff}}$: `7.4 -> 28.2`) while `LeWM` stays invariant ($R^2_{\text{dist}}=-0.026$).
+- **`H3b` — Not Supported:** In `Orbiting-Sprites (Pred, Irrel)`, `LeWM + SIGReg` filtered out deterministic sprites completely ($R^2_{\text{dist}}=-0.015$, $R^2_{\text{ctrl}}=0.958$), whereas `Frozen-DINOv2` encoded them strongly ($R^2_{\text{dist}}=0.752$).
+- **`H3c` — Predictor Dynamics Divergence:** On identical frozen `LeWM` latents, swapping only the predictor from the 6-layer Transformer to `<1s` `Bilinear-Koopman` improved distracted MPC in every cell (`Noisy-TV`: **+12.0 pp**, $p=0.031$; `Orbiting-Sprites`: **+16.0 pp**, $p=0.008$; `Action-Slip`: **+16.0 pp**, $p=0.008$) at ~20× lower replan latency (`1.2 ms` vs. `23.6 ms`).
+
+| Figure | Description |
+| :--- | :--- |
+| [`fig1_exp1_predictor_swap.png`](figures/fig1_exp1_predictor_swap.png) | 4-environment closed-loop MPC success (95% CI) & CEM replan latency |
+| [`fig2_exp2_2x2_distractors.png`](figures/fig2_exp2_2x2_distractors.png) | 2×2 Relevance × Predictability distractor MPC audit (`TwoRoom`) |
+| [`fig3_variance_allocation_and_rank.png`](figures/fig3_variance_allocation_and_rank.png) | 5-fold CV $R^2_{\text{ctrl}}$ vs. $R^2_{\text{dist}}$ allocation & rollout effective rank $d_{\text{eff}}$ |
+
+---
+
 ## Repository Structure
 
 ```text

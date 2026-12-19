@@ -1,31 +1,44 @@
 {
+  "generated_utc": "2026-12-19T16:10:32Z",
   "project": "lewm-koopman-audit",
-  "status": "phase0_preregistered_ready_for_phase1_pilot",
-  "upstream_commits": {
-    "lucas-maes/le-wm": "8edfeb336732b5f3ce7b8b210d0ba370a09e2cac",
-    "stable-worldmodel": "21446f1ede6d5284e981bd7b47f432b994e6d812"
+  "status": "complete",
+  "git_commits": {
+    "lewm_koopman_audit": "987ac68e3190d75e182a62bd6e9dcd6e0baefd0c",
+    "upstream_le_wm": "987ac68e3190d75e182a62bd6e9dcd6e0baefd0c",
+    "stable_worldmodel": "21446f1ede6d5284e981bd7b47f432b994e6d812"
   },
-  "official_hf_assets": {
-    "tworoom": {
-      "repo": "quentinll/lewm-tworooms",
-      "archive": "tworoom.tar.zst",
-      "compressed_gb": 3.43
+  "packages_local_report_host": {
+    "torch": "2.6.0",
+    "torchvision": "0.21.0",
+    "stable-worldmodel": "not_installed",
+    "stable-pretraining": "not_installed",
+    "transformers": "4.50.0",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.2",
+    "numpy": "2.1.3",
+    "h5py": "3.13.0",
+    "zstandard": "not_installed",
+    "matplotlib": "3.10.0"
+  },
+  "hardware": {
+    "timestamp_utc": "2026-12-17T20:47:35Z",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "python_version": "3.13.18",
+    "torch_version": "2.14.1+cu130",
+    "cpu_count": 12,
+    "gpu": {
+      "cuda_available": true,
+      "gpu_name": "NVIDIA L4",
+      "vram_gb": 22.03,
+      "compute_capability": "8.9",
+      "bf16_supported": true
     },
-    "pusht": {
-      "repo": "quentinll/lewm-pusht",
-      "archive": "pusht_expert_train.h5.zst",
-      "compressed_gb": 13.14
-    },
-    "reacher": {
-      "repo": "quentinll/lewm-reacher",
-      "archive": "reacher.tar.zst",
-      "compressed_gb": 23.75
-    },
-    "cube": {
-      "repo": "quentinll/lewm-cube",
-      "archive": "cube_single_expert.tar.zst",
-      "compressed_gb": 46.18
-    }
+    "scratch_free_gb": 234.16,
+    "artifact_free_gb": 222.45
+  },
+  "report_host": {
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "python_version": "3.12.9"
   },
   "seeds": {
     "episode_split_seed": 42,
